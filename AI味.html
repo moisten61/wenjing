@@ -148,6 +148,12 @@ function detail(r){
  $('why').hidden=!r;$('reason').textContent=r?.reason||'';$('evidence').replaceChildren()
  if(r){$('record').replaceChildren();add($('record'),'small',r.model+(r.number?'　·　'+r.mode:''));add($('record'),'h3','三次评分　'+r.scores.join(' / '));add($('record'),'small','中位数 '+r.AI味+' 分　·　'+r.profile+(r.mixedBands?'　·　判断跨区间':''));const strongest=r.breakdown.filter(x=>Math.abs(x.effect)>.01).sort((a,b)=>Math.abs(b.effect)-Math.abs(a.effect)).slice(0,2)
  if(strongest.length)add($('record'),'p','影响较大的特征为'+strongest.map(x=>'「'+x.name+'」'+(x.effect>0?'加分':'减分')).join('、')+'。')
+ if(r.signals){
+  const {words,structure}=r.signals
+  if(r.levels.every(v=>v===0)&&(words.length||structure.length))add($('record'),'p','模型八项均为 0。以下原文特征推高了分数。')
+  if(structure.length)add($('record'),'p','结构特征包含'+structure.join('、')+'。','mut')
+  for(const x of words)add($('record'),'small',x.name+' '+x.count+' 处　'+x.examples.join('、')).style.display='block'
+ }
  const parts=add($('record'),'details')
  add(parts,'summary','查看综合计分明细')
  add(parts,'p','各项为回归公式中的加权值。加上基准值后，通过逻辑函数换算至百分制。','mut')

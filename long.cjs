@@ -129,7 +129,7 @@ function summarize(text,parts,done,band,version){
  const summary={version,model:top.model,provider:top.provider,mode:'严格评审',inputId:M.hash([version,text]),
   AI味:score,band:exact?band(score):'未完成',passed:complete&&score<20,complete,highestObserved:top.AI味,
   aggregation:'各检测范围取三次中位数，全文取最高值',chunkCount:chunks.length,planned:parts.length,
-  chunkLimit:limit,highestChunk:top.number,highest:location(top),scores:top.scores,reason:top.reason,quotes:top.quotes,wholeScore:chunks.find(c=>c.kind==='全文')?.AI味,
+  chunkLimit:limit,highestChunk:top.number,highest:location(top),scores:top.scores,reason:top.reason,quotes:top.quotes,signals:top.signals,wholeScore:chunks.find(c=>c.kind==='全文')?.AI味,
   review:review.map(c=>({...location(c),firstSuggestion:c.suggestions?.[0]})),chunks}
  if(top.AI味>20){
   const selected=[],quotes=new Set()

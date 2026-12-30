@@ -28,7 +28,7 @@ function calculate(text,runs,source){
  return {version,model,provider,mode:source,inputId:p.id,AI味:v,band:band(v),scores,
   spread:Math.max(...scores)-Math.min(...scores),mixedBands:new Set(scores.map(band)).size>1,
   profile:winner.profile,levels:winner.levels,reason:winner.reason,quotes:winner.quotes,dimensions:M.dims,
-  intercept:w[0],breakdown,...advice(text,v,winner,breakdown),requests:all}
+  intercept:w[0],breakdown,...(v>=20?{signals:F.signals(text,breakdown)}:{}),...advice(text,v,winner,breakdown),requests:all}
 }
 async function invoke(text,fresh=false,retestDir=null){
  const prep=M.prepare(text)

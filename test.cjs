@@ -67,6 +67,11 @@ let count=0
 for(const c of cases){
  const r=E.replay(c.text)
  assert.equal(Object.hasOwn(r,'suggestions'),r.AI味>20)
+ assert.equal(Object.hasOwn(r,'signals'),r.AI味>=20)
+ if(r.signals){
+  assert.equal(r.signals.structure.length/2,r.breakdown[4].value)
+  for(const g of r.signals.words)for(const q of g.examples)assert.ok(M.clean(c.text).includes(q))
+ }
  if(r.suggestions){
   count++
   assert.ok(r.suggestions.length>=1&&r.suggestions.length<=3)

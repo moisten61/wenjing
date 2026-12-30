@@ -45,5 +45,15 @@ function predict(t,r,coef){
  const f=features(t,r)
  return Math.round(100/(1+Math.exp(-dot([1,...f],coef))))
 }
-module.exports={features,labels,predict,dot}
+// Describe only markers that contribute to the two positive text features.
+function signals(text,breakdown){
+ const s=M.clean(text)
+ const words=breakdown[3].effect>0?families.slice(0,6).flatMap(([name,rx])=>{
+  const hits=s.match(rx)||[]
+  return hits.length?[{name,count:hits.length,examples:[...new Set(hits)].slice(0,3)}]:[]
+ }):[]
+ const structure=breakdown[4].effect>0?tests.filter(([,check],i)=>(i<6||i>=9)&&check(s)).map(([name])=>name):[]
+ return {words,structure}
+}
+module.exports={features,labels,predict,dot,signals}
 
