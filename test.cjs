@@ -96,6 +96,46 @@ async function test(){
   assert.equal(r.mode,'Meta Bench 复算');assert.equal(r.AI味,a.rows.find(x=>x.id===c.id).AI味)
  }
  assert.equal((await E.evaluate(t)).mode,'Meta Bench 复算');assert.equal(calls,0)
+ const L=require('./long.cjs')
+ for(const x of ['好'.repeat(4000),'好'.repeat(4001),'中🌿'.repeat(4800),'一二三\r\n'.repeat(1700),'甲'.repeat(82001),'Hello there! '.repeat(1200)]){
+  const parts=L.split(x)
+  assert.equal(parts.length===1,Array.from(x).length<=4000)
+  assert.equal(parts.map(q=>x.slice(q.start,q.end)).join(''),x)
+  for(const part of parts){
+   const piece=x.slice(part.start,part.end)
+   assert.ok(Array.from(piece).length<=4000&&piece.length>0)
+   assert.ok(!/[\uD800-\uDBFF]$/.test(piece)&&!piece.endsWith('\r'))
+  }
+ }
+ let tries=0
+ const delays=[]
+ await assert.rejects(()=>L.retryLimited(async()=>{tries++;throw Error('HTTP 429')},()=>{},async ms=>delays.push(ms)),/429/)
+ assert.equal(tries,4)
+ assert.deepEqual(delays,[8000,20000,40000])
+ const byId=id=>cases.find(c=>c.id===id).text
+ const doc=byId('H08')+'\n'.repeat(6)+byId('A8B')
+ const history=[]
+ const long=await E.evaluate(doc,{onProgress:p=>history.push(p.current)})
+ assert.deepEqual(history,[1,2])
+ assert.deepEqual(long.chunks.map(c=>c.AI味),[0,100])
+ assert.equal(long.highestChunk,2)
+ assert.equal(long.AI味,55)
+ assert.equal(long.AI味,Math.round(long.chunks[1].weight*100/long.totalWeight))
+ assert.equal(long.chunks.map(c=>doc.slice(c.start,c.end)).join(''),doc)
+ assert.ok(long.suggestions.length)
+ for(const item of long.suggestions)assert.ok(doc.startsWith(item.original||item.quote,item.start))
+ const huge=Array(32).fill(byId('H08')).join('\n'.repeat(8))
+ assert.ok(huge.length>75000)
+ const result=await E.evaluate(huge)
+ assert.equal(result.chunkCount,32)
+ assert.equal(result.AI味,0)
+ assert.ok(!result.suggestions)
+ assert.equal(calls,0)
+ await assert.rejects(()=>L.assess(doc,async s=>{
+  if(s.includes('虚假论文'))throw Error('测试中断')
+  return E.replay(s)
+ },E.band,E.version),/第 2 \/ 2 段评审中断/)
+ console.log('长文切分、Unicode、跨段定位、加权得分、超过 75,000 字符的整篇复算与中断处理通过。')
  const input=t+'新例'
  const [live,reused]=await Promise.all([E.evaluate(input),E.evaluate(input)])
  assert.deepEqual(live.suggestions,reused.suggestions)

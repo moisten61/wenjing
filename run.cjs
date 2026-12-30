@@ -13,7 +13,7 @@ verify()
 const M=require('./model.cjs'),E=require('./engine.cjs')
 function serve(open){
  const html=fs.readFileSync(file('AI味.html'))
- let busy=false
+ let busy=false,progress=null
  const server=http.createServer(async(req,res)=>{
   const origin='http://127.0.0.1:'+server.address().port
   function send(code,body,page=false){
@@ -24,13 +24,13 @@ function serve(open){
   if(req.method==='GET'&&req.url==='/')return send(200,html,true)
   if(req.method==='GET'&&req.url==='/guide.html')return send(200,fs.readFileSync(file('guide.html')),true)
   if(req.method==='GET'&&req.url==='/MetaBench.html')return send(200,fs.readFileSync(file('MetaBench.html')),true)
-  if(req.method==='GET'&&req.url==='/status')return send(200,{version:E.version,model:M.model,provider:M.provider})
+  if(req.method==='GET'&&req.url==='/status')return send(200,{version:E.version,model:M.model,provider:M.provider,progress})
   if(req.method!=='POST'||!['/judge','/case'].includes(req.url)||req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403,{error:'无效请求'})
   if(busy)return send(429,{error:'请等上一条评审结束。'})
   busy=true
   try{
    let body='';req.setEncoding('utf8')
-   for await(const chunk of req){body+=chunk;if(body.length>500000)return send(413,{error:'正文过长'})}
+   for await(const chunk of req){body+=chunk;if(body.length>12000000)return send(413,{error:'请求超过网页容量，请改用命令行读取正文文件。'})}
    const obj=JSON.parse(body)
    if(req.url==='/case'){
     const c=require('./MetaBench.json').cases.find(t=>t.id===obj.id)
@@ -38,8 +38,8 @@ function serve(open){
     return send(200,{text:c.text,result:E.replay(c.text)})
    }
    if(Object.keys(obj).some(k=>k!=='text'))throw Error('只接受正文')
-   send(200,await E.evaluate(obj.text))
-  }catch(e){send(400,{error:e.message})}finally{busy=false}
+   send(200,await E.evaluate(obj.text,{onProgress:p=>{progress=p}}))
+  }catch(e){send(400,{error:e.message})}finally{busy=false;progress=null}
  })
  server.listen(0,'127.0.0.1',()=>{
   const url='http://127.0.0.1:'+server.address().port+'/'
@@ -72,6 +72,8 @@ async function main(){
  if(fresh)args.shift()
  if(args[0]?.startsWith('--')||args.length>1)throw Error('仅接受正文文件或标准输入。用 --help 查看用法。')
  const text=fs.readFileSync(args[0]&&args[0]!=='-'?args[0]:0,'utf8')
- print(await E.evaluate(text,{fresh}))
+ print(await E.evaluate(text,{fresh,onProgress:({current,total,wait})=>{
+  if(process.stderr.isTTY)console.error('正在评审第 '+current+' / '+total+' 段'+(wait?'，限流后等待 '+wait+' 秒重试':''))
+ }}))
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1})

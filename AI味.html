@@ -38,8 +38,15 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer}s
 nav a{text-decoration:none;font-weight:600}
 @media(max-width:560px){nav .link{font-size:13px;padding:4px 3px;white-space:nowrap}header{gap:5px}.mark{font-size:18px;white-space:nowrap}.mark svg{width:28px;height:28px}}
 @media(max-width:355px){.mark svg{display:none}nav{gap:2px}}
+#sections{border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 16px}
+#sections .list{margin:8px 0;display:grid;gap:4px;max-height:210px;overflow:auto}
+#sections .list button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;text-align:left;min-width:0;padding:7px 9px;font-size:14px;font-weight:500}
+#sections .list button[aria-pressed=true]{background:var(--tint);border-color:#85b4aa;color:var(--blue)}
+#sections .list span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sections .list b{white-space:nowrap}#sections .row{gap:5px;flex-wrap:wrap}
+#sections .link{white-space:nowrap}#sections p{font-size:14px}
 </style></head><body>
-<main><header><div class="mark"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#155f59"/><path d="M9 18v7m6-13v13m6-17v17m6-10v10" stroke="#effaf3" stroke-width="3" stroke-linecap="round"/></svg>文镜 <small>AI味评审 · 2.3.0</small></div><nav><a class="link" style="text-decoration:none;font-weight:600" href="MetaBench.html" target="_blank" rel="noopener">Meta Bench</a><a class="link" href="guide.html" target="_blank" rel="noopener">使用指南</a><button class="link" id="help">评分规则</button></nav></header>
+<main><header><div class="mark"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#155f59"/><path d="M9 18v7m6-13v13m6-17v17m6-10v10" stroke="#effaf3" stroke-width="3" stroke-linecap="round"/></svg>文镜 <small>AI味评审 · 2.4.0</small></div><nav><a class="link" style="text-decoration:none;font-weight:600" href="MetaBench.html" target="_blank" rel="noopener">Meta Bench</a><a class="link" href="guide.html" target="_blank" rel="noopener">使用指南</a><button class="link" id="help">评分规则</button></nav></header>
 <h1>这段文字的 AI 味有多浓？</h1>
 <div class="layout">
 <section class="card input"><div class="row"><h2><label for="source">待评文本</label></h2><button class="link" id="clear">清空</button></div>
@@ -49,9 +56,9 @@ nav a{text-decoration:none;font-weight:600}
 <div class="numline"><strong class="big" id="score">—</strong><span> / 100</span><span id="band" hidden></span></div>
 <div class="scale"><div></div><div></div><div></div><i id="pin" hidden></i></div>
 <div class="ranges"><span>0–19　淡</span><span>20–79　混合</span><span>80–100　浓</span></div><hr>
-<section id="advice" hidden></section><div class="row" style="margin-bottom:6px"><b>模型识别的特征</b><small>强度 0–4</small></div><div id="features"></div>
+<section id="sections" hidden></section><section id="advice" hidden></section><div class="row" style="margin-bottom:6px"><b>模型识别的特征</b><small>强度 0–4</small></div><div id="features"></div>
 <div id="why" hidden><div id="record"></div><h3>模型判读</h3><p id="reason"></p><div id="evidence"></div><div class="row"><button class="link" id="save">导出结果 ↓</button></div></div></section></div>
-<footer><small>新文本经 OpenRouter 免费线路发给 Particle AI，取三次评分的中位数。已关闭付费回退。</small><small>Particle-1 · 免费版</small></footer>
+<footer><small>新文本经 OpenRouter 免费线路发给 Particle AI。超过 4,000 个字符自动分段，每段评审三次。已关闭付费回退。</small><small>Particle-1 · 免费版</small></footer>
 </main>
 <dialog id="info"><div class="row dialoghead"><h2 id="heading">评分规则</h2><button class="link" data-close>关闭</button></div><div id="content"></div></dialog>
 <script>
@@ -59,6 +66,48 @@ const J={"dims":["段落套用","讲解引导","刻意配对","段尾收束","�
 const $=i=>document.getElementById(i), src=$('source')
 let last=null
 function add(root,tag,text,cl){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;root.append(e);return e}
+function locate(start,end){
+    src.focus()
+    src.setSelectionRange(start,end)
+    const mirror=src.cloneNode(false)
+    mirror.removeAttribute('id')
+    mirror.style.cssText='position:absolute;visibility:hidden;top:0;left:0;height:1px;min-height:0;width:'+src.clientWidth+'px;line-height:'+getComputedStyle(src).lineHeight+';font:'+getComputedStyle(src).font+';padding:'+getComputedStyle(src).padding+';border:0'
+    mirror.value=src.value.slice(0,start)
+    document.body.append(mirror)
+    src.scrollTop=mirror.scrollHeight-src.clientHeight/2
+    mirror.remove()
+    src.scrollIntoView({block:'nearest'})
+}
+function sections(doc){
+ const root=$('sections')
+ root.replaceChildren()
+ root.hidden=!doc?.chunks
+ if(root.hidden)return
+ const chunks=doc.chunks
+ add(root,'h2','分段评分')
+ add(root,'p','全文按有效字数加权。共 '+chunks.length+' 段，其中 '+chunks.filter(x=>x.AI味>20).length+' 段有改进意见。','mut')
+ const list=add(root,'div',undefined,'list')
+ const row=add(root,'div',undefined,'row')
+ const title=add(row,'b'),jump=add(row,'button','定位本段','link')
+ const pick=c=>{
+  title.textContent='第 '+c.number+' 段 · '+c.AI味+' 分 · '+c.weight+' 字符'
+  jump.onclick=()=>locate(c.start,c.end)
+  for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.id===String(c.number)))
+  detail(c)
+ }
+ for(const c of chunks){
+  const b=add(list,'button')
+  b.dataset.id=c.number
+  add(b,'small','第 '+c.number+' 段')
+  add(b,'span',c.preview)
+  add(b,'b',c.AI味+' 分 · '+c.band)
+  b.onclick=()=>pick(c)
+ }
+ const chosen=chunks[doc.highestChunk-1]
+ pick(chosen)
+ const b=list.children[chosen.number-1]
+ list.scrollTop=b.offsetTop-list.children[0].offsetTop
+}
 function tips(list){
  const root=$('advice')
  root.replaceChildren()
@@ -70,18 +119,7 @@ function tips(list){
   add(head,'b',(i+1)+'　'+item.issue)
   if(Number.isInteger(item.start)&&src.value.startsWith(item.original||item.quote,item.start)){
    const b=add(head,'button','定位原文','link')
-   b.onclick=()=>{
-    src.focus()
-    src.setSelectionRange(item.start,item.start+(item.original||item.quote).length)
-    const mirror=src.cloneNode(false)
-    mirror.removeAttribute('id')
-    mirror.style.cssText='position:absolute;visibility:hidden;top:0;left:0;height:1px;min-height:0;width:'+src.clientWidth+'px;line-height:'+getComputedStyle(src).lineHeight+';font:'+getComputedStyle(src).font+';padding:'+getComputedStyle(src).padding+';border:0'
-    mirror.value=src.value.slice(0,item.start)
-    document.body.append(mirror)
-    src.scrollTop=mirror.scrollHeight-src.clientHeight/2
-    mirror.remove()
-    src.scrollIntoView({block:'nearest'})
-   }
+   b.onclick=()=>locate(item.start,item.start+(item.original||item.quote).length)
   }
   add(box,'blockquote',item.quote)
   add(box,'p',item.action)
@@ -89,17 +127,22 @@ function tips(list){
  })
 }
 function draw(r){
- tips(r?.suggestions)
  last=r
- $('features').replaceChildren()
- J.dims.forEach((d,i)=>{const row=add($('features'),'div',undefined,'dim');row.title=J.rubric[i];add(row,'span',d);const track=add(row,'div',undefined,'track');add(track,'div',undefined,'fill').style.width=(r?r.levels[i]*25:0)+'%';add(row,'span',r?r.levels[i]:'—','lvl')})
  $('mode').textContent=r?.mode||'等待评审'
  $('score').textContent=r?.AI味??'—'
  $('band').hidden=$('pin').hidden=r?.AI味==null
  $('band').textContent=r?.band||''
  $('pin').style.left=(r?.AI味??0)+'%'
+ sections(r)
+ if(!r?.chunks)detail(r)
+ if(r&&innerWidth<821)$('result').scrollIntoView({block:'start'})
+}
+function detail(r){
+ tips(r?.suggestions)
+ $('features').replaceChildren()
+ J.dims.forEach((d,i)=>{const row=add($('features'),'div',undefined,'dim');row.title=J.rubric[i];add(row,'span',d);const track=add(row,'div',undefined,'track');add(track,'div',undefined,'fill').style.width=(r?r.levels[i]*25:0)+'%';add(row,'span',r?r.levels[i]:'—','lvl')})
  $('why').hidden=!r;$('reason').textContent=r?.reason||'';$('evidence').replaceChildren()
- if(r){$('record').replaceChildren();add($('record'),'small',r.model);add($('record'),'h3','三次评分　'+r.scores.join(' / '));add($('record'),'small','中位数 '+r.AI味+' 分　·　'+r.profile+(r.mixedBands?'　·　判断跨区间':''));const strongest=r.breakdown.filter(x=>Math.abs(x.effect)>.01).sort((a,b)=>Math.abs(b.effect)-Math.abs(a.effect)).slice(0,2)
+ if(r){$('record').replaceChildren();add($('record'),'small',r.model+(r.number?'　·　'+r.mode:''));add($('record'),'h3','三次评分　'+r.scores.join(' / '));add($('record'),'small','中位数 '+r.AI味+' 分　·　'+r.profile+(r.mixedBands?'　·　判断跨区间':''));const strongest=r.breakdown.filter(x=>Math.abs(x.effect)>.01).sort((a,b)=>Math.abs(b.effect)-Math.abs(a.effect)).slice(0,2)
  if(strongest.length)add($('record'),'p','影响较大的特征为'+strongest.map(x=>'「'+x.name+'」'+(x.effect>0?'加分':'减分')).join('、')+'。')
  const parts=add($('record'),'details')
  add(parts,'summary','查看综合计分明细')
@@ -110,7 +153,7 @@ function draw(r){
  const line=add(parts,'div',undefined,'row');add(line,'span',x.name);add(line,'b',(x.effect>0?'+':'')+x.effect.toFixed(3))
  }
  const base=add(parts,'div',undefined,'row');add(base,'span','基准值');add(base,'b',r.intercept.toFixed(3))
- r.quotes.forEach(q=>add($('evidence'),'blockquote',q));if(innerWidth<821)$('result').scrollIntoView({block:'start'})}
+ r.quotes.forEach(q=>add($('evidence'),'blockquote',q))}
 }
 
 const local=location.protocol==='file:'
@@ -122,7 +165,8 @@ function show(title){$('heading').textContent=title;const box=$('content');box.r
 $('help').onclick=()=>{
  const box=show('评分规则')
  add(box,'p','AI味衡量行文风格。新文本由固定的 Particle-1 免费模型评审三次，每次将八项等级、行文类型和原文语言特征输入同一组固定权重，取三个分数的中位数。')
- add(box,'p','最终分数高于 20 分时，本机根据原文和模型判读列出 1 至 3 条改进意见。点击「定位原文」可选中对应片段。改进意见不参与计分。')
+ add(box,'p','超过 4,000 个字符后，文镜按段落和句末切分。每段独立取中位数，按该段去掉格式和空白后的字符数加权，四舍五入得到全文分数。默认展开最高分段。')
+ add(box,'p','每段分数高于 20 分时，本机根据原文和模型判读列出 1 至 3 条改进意见。点击「定位原文」可选中对应片段。改进意见不参与计分。')
  add(box,'p','标有「原文统计」的建议会列出关联特征。程序固定模型判读，遮去引文后复算文本特征，标出数值下降的加分项。')
  add(box,'p','下方展示中位数对应的模型判读。导出文件保留全部请求编号、分数和计分明细。原文统计包括表达习惯、提纲结构和口语特征。权重由 Meta Bench 的 23 篇样本和 69 条 Particle-1 响应拟合。基准原文可以在本机复算。')
  J.dims.forEach((v,i)=>{add(box,'h3',v);add(box,'p',J.rubric[i])})
@@ -132,16 +176,25 @@ async function submit(id){
  if(local||$('go').disabled)return
  if(!id&&!src.value.trim()){$('warning').textContent='请先输入正文';return}
  const btn=$('go')
+ let progressTimer,active=true
  reset();src.readOnly=true;btn.disabled=$('clear').disabled=$('example').disabled=true;btn.textContent=id?'复算中…':'免费模型评审中…';$('mode').textContent='正在核对记录'
  try{
- if(!id)$('mode').textContent='首次评审需等待三次响应'
+ if(!id&&Array.from(src.value).length>4000){
+  $('mode').textContent='正在分段评审'
+  progressTimer=setInterval(async()=>{
+   try{
+    const {progress}=await (await fetch('/status')).json()
+    if(active&&progress)$('mode').textContent='正在评审第 '+progress.current+' / '+progress.total+' 段'+(progress.wait?' · 限流，等待重试':'')
+   }catch{}
+  },1800)
+ }else if(!id)$('mode').textContent='首次评审需等待三次响应'
  const resp=await fetch(id?'/case':'/judge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(id?{id}:{text:src.value})})
  const obj=await resp.json()
  if(!resp.ok||obj.error)throw Error(obj.error||'服务暂时不可用')
  if(id){src.value=obj.text;reset()}
  draw(id?obj.result:obj)
  }catch(e){draw(null);$('warning').textContent=e.message.includes('fetch')?'本机服务已停止，请重新启动。':e.message;$('topup').hidden=!e.message.includes('402')}
- finally{src.readOnly=false;btn.disabled=$('clear').disabled=$('example').disabled=false;btn.textContent='评估 AI 味'}
+ finally{active=false;clearInterval(progressTimer);src.readOnly=false;btn.disabled=$('clear').disabled=$('example').disabled=false;btn.textContent='评估 AI 味'}
 }
 $('go').onclick=()=>submit()
 $('example').onclick=()=>submit('A11')

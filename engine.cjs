@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path')
 const M=require('./model.cjs'), F=require('./features.cjs'),w=require('./weights.json')
 const {advice}=require('./advice.cjs')
-const version='AI味 Judge 2.3.0', scoringVersion='AI味 Judge 2.2.0'
+const Long=require('./long.cjs')
+const version='AI味 Judge 2.4.0', scoringVersion='AI味 Judge 2.2.0'
 const band=n=>n<20?'淡':n<80?'混合':'浓'
 const index=()=>require('./free-responses.json')
 const cache=path.resolve(process.env.AIWEI_CACHE||path.join(__dirname,'.cache',M.hash([scoringVersion,w]).slice(0,16)))
@@ -83,9 +84,12 @@ async function invoke(text,fresh=false,retestDir=null){
  }
  return result
 }
-function evaluate(text,{fresh=false}={}){
+function one(text,fresh){
  const id=M.hash([text,fresh])
  if(!pending.has(id))pending.set(id,invoke(text,fresh).finally(()=>pending.delete(id)))
  return pending.get(id)
+}
+function evaluate(text,{fresh=false,onProgress}={}){
+ return Long.assess(text,t=>one(t,fresh),band,version,onProgress,!fresh)
 }
 module.exports={version,band,calculate,evaluate,replay,invokeForRetest:(text,dir)=>{if(!dir)throw Error('缺少复测目录');return invoke(text,false,dir)}}
