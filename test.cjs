@@ -81,21 +81,22 @@ for(const c of cases){
 }
 assert.equal(count,13)
 async function test(){
+ const input='本节是重点，需要写清四点。先核对任务，再逐项写出操作要求，以避免出现质疑。'
  let calls=0
  global.fetch=async(u,opt)=>{
   calls++
   assert.equal(u,'https://openrouter.ai/api/v1/chat/completions')
   const data=JSON.parse(opt.body)
-  assert.deepEqual(data,M.prepare(t+'新例').data)
+  assert.deepEqual(data,M.prepare(input).data)
   const r=hist[p.id][0]
-  const response={profile:r.profile,evidence:r.evidence,reason:r.reason,...Object.fromEntries(M.dims.map((d,i)=>[d,r.levels[i]]))}
+  const response={profile:r.profile,evidence:[1],reason:r.reason,...Object.fromEntries(M.dims.map((d,i)=>[d,r.levels[i]]))}
   return {ok:true,json:async()=>({id:'test'+calls,provider:M.provider,model:M.model,usage:{cost:0},choices:[{finish_reason:'stop',message:{content:JSON.stringify(response)}}]})}
  }
  for(const c of cases){
   const r=E.replay(c.text)
   assert.equal(r.mode,'Meta Bench 复算');assert.equal(r.AI味,a.rows.find(x=>x.id===c.id).AI味)
  }
- assert.equal((await E.evaluate(t)).mode,'Meta Bench 复算');assert.equal(calls,0)
+ assert.equal(E.replay(t).mode,'Meta Bench 复算');assert.equal(calls,0)
  const L=require('./long.cjs')
  for(const x of ['好'.repeat(4000),'好'.repeat(4001),'中🌿'.repeat(4800),'一二三\r\n'.repeat(1700),'甲'.repeat(82001),'Hello there! '.repeat(1200)]){
   const parts=L.split(x)
@@ -114,29 +115,65 @@ async function test(){
  assert.deepEqual(delays,[8000,20000,40000])
  const byId=id=>cases.find(c=>c.id===id).text
  const doc=byId('H08')+'\n'.repeat(6)+byId('A8B')
- const history=[]
- const long=await E.evaluate(doc,{onProgress:p=>history.push(p.current)})
- assert.deepEqual(history,[1,2])
- assert.deepEqual(long.chunks.map(c=>c.AI味),[0,100])
- assert.equal(long.highestChunk,2)
- assert.equal(long.AI味,55)
- assert.equal(long.AI味,Math.round(long.chunks[1].weight*100/long.totalWeight))
- assert.equal(long.chunks.map(c=>doc.slice(c.start,c.end)).join(''),doc)
+ const realBlocks=L.split(doc).map(p=>E.replay(doc.slice(p.start,p.end)))
+ assert.deepEqual(realBlocks.map(c=>c.AI味),[0,100])
+ const long=await E.evaluate(doc,{stopAtMax:true})
+ assert.deepEqual(long.chunks.filter(x=>x.kind==='长文分块').map(c=>c.AI味),[0,100])
+ assert.equal(long.AI味,100)
+ assert.equal(long.complete,false)
+ assert.equal(long.passed,false)
  assert.ok(long.suggestions.length)
  for(const item of long.suggestions)assert.ok(doc.startsWith(item.original||item.quote,item.start))
  const huge=Array(32).fill(byId('H08')).join('\n'.repeat(8))
  assert.ok(huge.length>75000)
- const result=await E.evaluate(huge)
- assert.equal(result.chunkCount,32)
+ const mock=n=>({AI味:n,scores:[n,n,n]})
+ const result=await L.assess(huge,async()=>mock(0),E.band,E.version)
+ assert.equal(result.chunks.filter(x=>x.kind==='长文分块').length,32)
  assert.equal(result.AI味,0)
- assert.ok(!result.suggestions)
+ assert.ok(result.passed&&result.complete&&!result.suggestions)
  assert.equal(calls,0)
- await assert.rejects(()=>L.assess(doc,async s=>{
-  if(s.includes('虚假论文'))throw Error('测试中断')
-  return E.replay(s)
- },E.band,E.version),/第 2 \/ 2 段评审中断/)
- console.log('长文切分、Unicode、跨段定位、加权得分、超过 75,000 字符的整篇复算与中断处理通过。')
- const input=t+'新例'
+ const intro='起头🌿。',end='最后一行。'
+ const short=[intro,'## 1　第一节','原句。','## 2　第二节',end].join('\r\n')
+ assert.ok(short.length<4000)
+ const parts=L.plan(short)
+ assert.equal(parts.filter(x=>x.kind==='自然段').length,3)
+ assert.equal(parts.find(x=>x.kind==='连续小节').startLine,2)
+ const history=[]
+ const strict=await L.assess(short,async s=>{
+  if(s===end)return {...mock(95),suggestions:[{quote:'一行。',start:2}]}
+  return mock(s.startsWith('## 1')?85:11)
+ },E.band,E.version,p=>history.push(p.current))
+ assert.equal(strict.wholeScore,11)
+ assert.equal(strict.AI味,95)
+ assert.ok(!strict.passed&&strict.complete)
+ assert.equal(strict.highestChunk,parts.length)
+ assert.equal(strict.highest.startLine,5)
+ assert.equal(strict.suggestions[0].start,short.indexOf('一行。'))
+ assert.equal(strict.suggestions[0].startLine,5)
+ assert.deepEqual(strict.review.map(x=>x.AI味),[95,85,85])
+ assert.deepEqual(history,parts.map(p=>p.number))
+ const mix='甲。\n乙。'
+ for(const high of [19,20,21,80,95,100]){
+  const r=await L.assess(mix,async s=>mock(s==='乙。'?high:11),E.band,E.version)
+  assert.equal(r.AI味,high)
+  assert.equal(r.passed,high<20)
+  assert.equal(r.review.length,Number(high>=20))
+ }
+ const tied=await L.assess(mix,async()=>mock(100),E.band,E.version)
+ assert.equal(tied.highestChunk,2)
+ assert.equal(tied.complete,true)
+ assert.equal(tied.chunkCount,3)
+ await assert.rejects(()=>L.assess(mix,async s=>{
+  if(s==='乙。')throw Error('测试中断')
+  return mock(11)
+ },E.band,E.version),e=>e.partial.AI味===null&&!e.partial.passed&&!e.partial.complete&&e.partial.highestObserved===11&&e.partial.chunkCount===2)
+ const neutral={levels:Array(8).fill(0)}
+ assert.ok(F.features('点击。更多人进入页面。',neutral)[6]===0)
+ assert.ok(F.features('点击. 更多人进入页面。',neutral)[6]===0)
+ assert.equal(F.features('点击这里进入页面。',neutral)[6],-2)
+ const item=advice('请写清采用的标准，以及附加项是否另计。',97,empty,ref.breakdown).suggestions[0]
+ assert.match(item.action,/附加项是否另计/)
+ console.log('长短文本、Unicode、全文最高分、行号定位、20 分界限、缓存和中断处理通过。')
  const [live,reused]=await Promise.all([E.evaluate(input),E.evaluate(input)])
  assert.deepEqual(live.suggestions,reused.suggestions)
  assert.ok(live.suggestions.length)

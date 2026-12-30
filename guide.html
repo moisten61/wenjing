@@ -35,13 +35,13 @@ footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-to
 <body><nav aria-label="目录"><a href="#start">开始评分</a><a href="#read">读懂结果</a><a href="#setup">配置与复测</a></nav>
 <main>
 <section id="start">
-<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.4.0</span></header>
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.5.0</span></header>
 <h1>文镜使用指南</h1>
 <p class="lead">文镜按 0 至 100 分评估 AI 味。分数越高，模板化表达越明显。</p>
 <h3>第一次使用</h3>
 <ol>
 <li><strong>启动程序。</strong>在 Mac 上解压程序包，打开程序目录，双击「启动AI味.command」。保留终端窗口，浏览器会打开本机评分页。</li>
-<li><strong>先试一篇。</strong>点击「试用第 23 题」，离线复算《分组与划分协议》。页面应显示 100 分和 3 条改进意见。此步骤只读取程序包里的模型记录。</li>
+<li><strong>先试一篇。</strong>点击「复算第 23 题」，离线复算《分组与划分协议》。页面应显示 100 分和 3 条改进意见。此步骤只读取程序包里的模型记录。</li>
 <li><strong>评自己的文字。</strong>点击「清空」，粘贴原文。点击「评估 AI 味」或按 <span style="white-space:nowrap">⌘ + Enter</span>。首次评审新文本需要联网和 OpenRouter 密钥，详见「配置与复测」。</li>
 <li><strong>保存结果。</strong>在结果末尾点击「导出结果」，保存 JSON 文件。改稿后再测一次，分别保留两个版本。用完后在启动程序的终端按 Control + C。</li>
 </ol>
@@ -53,8 +53,8 @@ footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-to
 </div>
 <p>每段取三次评分的中位数。段落得分<strong>高于 20 分</strong>时，文镜列出 1 至 3 条改进意见。正好 20 分时只显示评分和依据。</p>
 <h3>整篇文章怎么测</h3>
-<p>超过 4,000 个字符，直接粘贴全文。文镜优先在段落之间切分，遇到很长的段落就找句末。全文分数按各段去除格式和空白后的字数加权平均，四舍五入取整。</p>
-<p>分段列表默认选中得分最高的一段。点击其他段落可查看该段的三次评分和引文，点击「定位本段」可在输入框里选中原文。</p>
+<p>粘贴全文，保留换行。文镜逐段评审，也检查整篇、章节和连续编号的小节。超过 4,000 字符的部分分块检查。最高分就是全文分。全部评完且最高分低于 20 分才通过。</p>
+<p>整篇得 11 分，末段得 95 分，页面就显示 95 分。点击「查看最高分自然段」核对引文，点「定位本段」选中原文。修改后再测全文。</p>
 <table><thead><tr><th>页面标识</th><th>评分过程</th></tr></thead><tbody>
 <tr><td>免费 API 实测</td><td>新文本经 OpenRouter 发给 Particle AI，收齐三次有效响应后出分。</td></tr>
 <tr><td>本机缓存</td><td>相同请求复用本机保存的三次响应。只改排版可能仍命中缓存。</td></tr>
@@ -64,7 +64,7 @@ footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-to
 <footer><span>文镜　/　开始评分</span><span>01　/　03</span></footer>
 </section>
 <section id="read">
-<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.4.0</span></header>
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.5.0</span></header>
 <h2>从分数找到要改的句子</h2>
 <p>先看「三次评分」和「模型判读」。若得分跨区间，展开「查看综合计分明细」，核对主要加减分项。长文中每段都有一份明细。</p>
 <h3>八个维度分别看什么</h3>
@@ -79,7 +79,7 @@ footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-to
 <tr><td>生硬压缩</td><td>一句话塞进多个动作后，执行者和对象是否仍然清楚？</td></tr>
 </tbody></table>
 <p>模型对每项给出 0 至 4 级。程序结合八项等级、行文类型和原文统计计分。明细中的正值推高总分，负值拉低总分。各项加权值与基准值相加后，经逻辑函数换算成百分制。</p>
-<h3>两次实际评审</h3>
+<h3>两篇整篇评分记录</h3>
 <p><span class="example">2 分</span>　<strong>小说片段</strong>　免费 API 实测三次均为 2 分。人物的回忆与反问推动叙述，八项等级均为 0。自然语气与时体是主要减分项，页面没有改进意见。</p>
 <p><span class="example">100 分</span>　<strong>分组与划分协议</strong>　第 23 题三次均为 100 分。中位数对应的模型仅将「讲解引导」评为 1 级。原文统计中，「程序与解释用语」和「提纲和推论结构」是主要加分项。</p>
 <blockquote>3.3 分组与划分协议：这是实验可信度的核心，需要写清四点。</blockquote>
@@ -89,7 +89,7 @@ footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-to
 <footer><span>文镜　/　读懂结果</span><span>02　/　03</span></footer>
 </section>
 <section id="setup">
-<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.4.0</span></header>
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.5.0</span></header>
 <h2>配置与复测</h2>
 <h3>在另一台 Mac 上启动</h3>
 <p>安装 <a href="https://nodejs.org/zh-cn/download">Node.js</a> 20 或更高版本。实测版本为 22。已有密钥配置的电脑可直接双击启动。首次配置时，前往 <a href="https://openrouter.ai/settings/keys">OpenRouter 密钥管理页</a> 创建密钥。</p>
@@ -104,12 +104,12 @@ node run.cjs --open</pre>
 <tr><td>一键校准.command</td><td>用已保存的 69 条响应复现评分权重。「复算23篇.command」执行相同操作。</td></tr>
 <tr><td>免费复测23篇.command</td><td>联网重评 23 篇。结果存入「免费复测」，支持续跑。</td></tr>
 </tbody></table>
-<p>Meta Bench 包含 10 篇低分样本和 13 篇高分样本。校准后有 22 篇落入指定区间。按来源或主题分成 17 组，轮流留出一组做测试，共有 19 篇命中。</p>
+<p>Meta Bench 保存了 23 篇原文的整篇评审记录。按整篇分数校准，22 篇落入指定区间。按来源或主题分成 17 组，轮流留出一组，19 篇命中。</p>
 <h3>常见问题</h3>
 <p><strong>按钮是灰色的。</strong>关闭直接打开的 AI味.html，双击「启动AI味.command」。若终端提示找不到 node，先安装 Node.js。</p>
 <p><strong>服务返回错误。</strong>401 时检查密钥，402 时查看 <a href="https://openrouter.ai/settings/credits">OpenRouter 账户余额</a>。429 表示免费线路限流，稍后重新提交相同正文，程序会复用已保存的有效响应。</p>
 <p><strong>想给相同正文重新打分。</strong>在程序目录执行 <code>node run.cjs --fresh 正文.txt</code>。本次会联网重新评审，旧缓存仍然保留。</p>
-<p><strong>保存评审记录。</strong>导出 JSON 后查看 scores、reason、breakdown 和 suggestions，分别对应三次得分、判读理由、计分明细和改进意见。长文逐段记录在 chunks 中。文件含原文引句。</p>
+<p><strong>保存评审记录。</strong>在 JSON 中查看 review，按分数找到需要修改的行。各项的三次得分、改进意见和引文保存在 chunks 中。complete 为 false 时还有项目待评。</p>
 <footer><span>文镜　/　配置与复测</span><span>03　/　03</span></footer>
 </section>
 </main></body></html>

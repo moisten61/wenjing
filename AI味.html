@@ -46,19 +46,19 @@ nav a{text-decoration:none;font-weight:600}
 #sections .list b{white-space:nowrap}#sections .row{gap:5px;flex-wrap:wrap}
 #sections .link{white-space:nowrap}#sections p{font-size:14px}
 </style></head><body>
-<main><header><div class="mark"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#155f59"/><path d="M9 18v7m6-13v13m6-17v17m6-10v10" stroke="#effaf3" stroke-width="3" stroke-linecap="round"/></svg>文镜 <small>AI味评审 · 2.4.0</small></div><nav><a class="link" style="text-decoration:none;font-weight:600" href="MetaBench.html" target="_blank" rel="noopener">Meta Bench</a><a class="link" href="guide.html" target="_blank" rel="noopener">使用指南</a><button class="link" id="help">评分规则</button></nav></header>
+<main><header><div class="mark"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#155f59"/><path d="M9 18v7m6-13v13m6-17v17m6-10v10" stroke="#effaf3" stroke-width="3" stroke-linecap="round"/></svg>文镜 <small>AI味评审 · 2.5.0</small></div><nav><a class="link" style="text-decoration:none;font-weight:600" href="MetaBench.html" target="_blank" rel="noopener">Meta Bench</a><a class="link" href="guide.html" target="_blank" rel="noopener">使用指南</a><button class="link" id="help">评分规则</button></nav></header>
 <h1>这段文字的 AI 味有多浓？</h1>
 <div class="layout">
 <section class="card input"><div class="row"><h2><label for="source">待评文本</label></h2><button class="link" id="clear">清空</button></div>
 <textarea id="source" placeholder="粘贴一篇文章或一段正文，保留原有分段。" spellcheck="false"></textarea>
-<div class="actions"><small id="count">0 字符</small><button class="secondary" id="example">试用第 23 题</button><button class="primary" id="go">评估 AI 味</button></div><p role="alert" id="warning"></p><p hidden id="topup"><a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">查看 OpenRouter 余额</a></p></section>
+<div class="actions"><small id="count">0 字符</small><button class="secondary" id="example">复算第 23 题</button><button class="primary" id="go">评估 AI 味</button></div><p role="alert" id="warning"></p><p hidden id="topup"><a href="https://openrouter.ai/settings/credits" target="_blank" rel="noopener noreferrer">查看 OpenRouter 余额</a></p></section>
 <section class="card result" id="result" aria-live="polite"><div class="row"><h2>AI味</h2><small id="mode">等待评审</small></div>
 <div class="numline"><strong class="big" id="score">—</strong><span> / 100</span><span id="band" hidden></span></div>
 <div class="scale"><div></div><div></div><div></div><i id="pin" hidden></i></div>
 <div class="ranges"><span>0–19　淡</span><span>20–79　混合</span><span>80–100　浓</span></div><hr>
 <section id="sections" hidden></section><section id="advice" hidden></section><div class="row" style="margin-bottom:6px"><b>模型识别的特征</b><small>强度 0–4</small></div><div id="features"></div>
 <div id="why" hidden><div id="record"></div><h3>模型判读</h3><p id="reason"></p><div id="evidence"></div><div class="row"><button class="link" id="save">导出结果 ↓</button></div></div></section></div>
-<footer><small>新文本经 OpenRouter 免费线路发给 Particle AI。超过 4,000 个字符自动分段，每段评审三次。已关闭付费回退。</small><small>Particle-1 · 免费版</small></footer>
+<footer><small>新文本经 OpenRouter 免费线路发给 Particle AI。逐段评审，每项取三次中位数，全文取最高分。已关闭付费回退。</small><small>Particle-1 · 免费版</small></footer>
 </main>
 <dialog id="info"><div class="row dialoghead"><h2 id="heading">评分规则</h2><button class="link" data-close>关闭</button></div><div id="content"></div></dialog>
 <script>
@@ -83,14 +83,17 @@ function sections(doc){
  root.replaceChildren()
  root.hidden=!doc?.chunks
  if(root.hidden)return
- const chunks=doc.chunks
- add(root,'h2','分段评分')
- add(root,'p','全文按有效字数加权。共 '+chunks.length+' 段，其中 '+chunks.filter(x=>x.AI味>20).length+' 段有改进意见。','mut')
+ const chunks=[...doc.chunks].sort((a,b)=>b.AI味-a.AI味||a.weight-b.weight||a.start-b.start)
+ const label=c=>c.kind+' · 第 '+c.startLine+(c.startLine===c.endLine?'':'–'+c.endLine)+' 行'
+ add(root,'h2','全文取最高分')
+ add(root,'p','已评 '+chunks.length+' / '+doc.planned+' 项，'+(doc.complete?'':'暂时')+'有 '+doc.review.length+' 项达到 20 分。'+(doc.complete?doc.passed?'已通过。':'请修改后复测全文。':'请用相同正文续评。'),'mut')
+ const para=chunks.find(c=>c.kind==='自然段')
+ const shortcut=para&&add(root,'button','查看最高分自然段 · 第 '+para.startLine+' 行 · '+para.AI味+' 分','link')
  const list=add(root,'div',undefined,'list')
  const row=add(root,'div',undefined,'row')
  const title=add(row,'b'),jump=add(row,'button','定位本段','link')
  const pick=c=>{
-  title.textContent='第 '+c.number+' 段 · '+c.AI味+' 分 · '+c.weight+' 字符'
+  title.textContent=label(c)+' · '+c.AI味+' 分'
   jump.onclick=()=>locate(c.start,c.end)
   for(const b of list.children)b.setAttribute('aria-pressed',String(b.dataset.id===String(c.number)))
   detail(c)
@@ -98,15 +101,16 @@ function sections(doc){
  for(const c of chunks){
   const b=add(list,'button')
   b.dataset.id=c.number
-  add(b,'small','第 '+c.number+' 段')
+  add(b,'small',label(c))
   add(b,'span',c.preview)
   add(b,'b',c.AI味+' 分 · '+c.band)
   b.onclick=()=>pick(c)
  }
- const chosen=chunks[doc.highestChunk-1]
- pick(chosen)
- const b=list.children[chosen.number-1]
- list.scrollTop=b.offsetTop-list.children[0].offsetTop
+ pick(chunks[0])
+ if(shortcut)shortcut.onclick=()=>{
+  pick(para)
+  list.scrollTop=list.children[chunks.indexOf(para)].offsetTop-list.children[0].offsetTop
+ }
 }
 function tips(list){
  const root=$('advice')
@@ -116,7 +120,7 @@ function tips(list){
  add(root,'h2','改进意见')
  list.forEach((item,i)=>{
   const box=add(root,'article'),head=add(box,'div',undefined,'row')
-  add(head,'b',(i+1)+'　'+item.issue)
+  add(head,'b',(item.startLine?'第 '+item.startLine+' 行':i+1)+'　'+item.issue)
   if(Number.isInteger(item.start)&&src.value.startsWith(item.original||item.quote,item.start)){
    const b=add(head,'button','定位原文','link')
    b.onclick=()=>locate(item.start,item.start+(item.original||item.quote).length)
@@ -128,7 +132,7 @@ function tips(list){
 }
 function draw(r){
  last=r
- $('mode').textContent=r?.mode||'等待评审'
+ $('mode').textContent=r?.complete===false?'尚未评完 · 已见最高 '+r.highestObserved+' 分':r?.passed===true?'已通过 · '+r.mode:r?.passed===false?'待修改 · '+r.mode:r?.mode||'等待评审'
  $('score').textContent=r?.AI味??'—'
  $('band').hidden=$('pin').hidden=r?.AI味==null
  $('band').textContent=r?.band||''
@@ -165,13 +169,13 @@ function show(title){$('heading').textContent=title;const box=$('content');box.r
 $('help').onclick=()=>{
  const box=show('评分规则')
  add(box,'p','AI味衡量行文风格。新文本由固定的 Particle-1 免费模型评审三次，每次将八项等级、行文类型和原文语言特征输入同一组固定权重，取三个分数的中位数。')
- add(box,'p','超过 4,000 个字符后，文镜按段落和句末切分。每段独立取中位数，按该段去掉格式和空白后的字符数加权，四舍五入得到全文分数。默认展开最高分段。')
+ add(box,'p','文镜检查全文、章节、连续编号小节和每个自然段。超过 4,000 字符的部分分块检测。每项取三次中位数，最高值为全文分。所有项目评完且最高分低于 20 才通过。')
  add(box,'p','每段分数高于 20 分时，本机根据原文和模型判读列出 1 至 3 条改进意见。点击「定位原文」可选中对应片段。改进意见不参与计分。')
  add(box,'p','标有「原文统计」的建议会列出关联特征。程序固定模型判读，遮去引文后复算文本特征，标出数值下降的加分项。')
  add(box,'p','下方展示中位数对应的模型判读。导出文件保留全部请求编号、分数和计分明细。原文统计包括表达习惯、提纲结构和口语特征。权重由 Meta Bench 的 23 篇样本和 69 条 Particle-1 响应拟合。基准原文可以在本机复算。')
  J.dims.forEach((v,i)=>{add(box,'h3',v);add(box,'p',J.rubric[i])})
 }
-$('save').onclick=()=>{if(!last)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));link.download='AI味-'+last.AI味+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+$('save').onclick=()=>{if(!last)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));link.download='AI味-'+(last.complete===false?'未完成':last.AI味)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
 async function submit(id){
  if(local||$('go').disabled)return
  if(!id&&!src.value.trim()){$('warning').textContent='请先输入正文';return}
@@ -179,17 +183,18 @@ async function submit(id){
  let progressTimer,active=true
  reset();src.readOnly=true;btn.disabled=$('clear').disabled=$('example').disabled=true;btn.textContent=id?'复算中…':'免费模型评审中…';$('mode').textContent='正在核对记录'
  try{
- if(!id&&Array.from(src.value).length>4000){
+ if(!id){
   $('mode').textContent='正在分段评审'
   progressTimer=setInterval(async()=>{
    try{
     const {progress}=await (await fetch('/status')).json()
-    if(active&&progress)$('mode').textContent='正在评审第 '+progress.current+' / '+progress.total+' 段'+(progress.wait?' · 限流，等待重试':'')
+    if(active&&progress)$('mode').textContent='正在评审第 '+progress.current+' / '+progress.total+' 项 · 第 '+progress.startLine+' 行'+(progress.highest==null?'':' · 最高 '+progress.highest+' 分，起于第 '+progress.highestLine+' 行')+(progress.wait?' · 限流，等待重试':'')
    }catch{}
   },1800)
- }else if(!id)$('mode').textContent='首次评审需等待三次响应'
+ }
  const resp=await fetch(id?'/case':'/judge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(id?{id}:{text:src.value})})
  const obj=await resp.json()
+ if(obj.error&&obj.partial){draw(obj.partial);$('warning').textContent=obj.error;$('topup').hidden=!obj.error.includes('402');return}
  if(!resp.ok||obj.error)throw Error(obj.error||'服务暂时不可用')
  if(id){src.value=obj.text;reset()}
  draw(id?obj.result:obj)

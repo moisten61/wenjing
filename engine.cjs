@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path')
 const M=require('./model.cjs'), F=require('./features.cjs'),w=require('./weights.json')
 const {advice}=require('./advice.cjs')
 const Long=require('./long.cjs')
-const version='AI味 Judge 2.4.0', scoringVersion='AI味 Judge 2.2.0'
+const version='AI味 Judge 2.5.0', scoringVersion='AI味 Judge 2.2.0'
 const band=n=>n<20?'淡':n<80?'混合':'浓'
 const index=()=>require('./free-responses.json')
 const cache=path.resolve(process.env.AIWEI_CACHE||path.join(__dirname,'.cache',M.hash([scoringVersion,w]).slice(0,16)))
@@ -89,7 +89,11 @@ function one(text,fresh){
  if(!pending.has(id))pending.set(id,invoke(text,fresh).finally(()=>pending.delete(id)))
  return pending.get(id)
 }
-function evaluate(text,{fresh=false,onProgress}={}){
- return Long.assess(text,t=>one(t,fresh),band,version,onProgress,!fresh)
+function cached(text){
+ const id=M.prepare(text).id
+ return Boolean(index()[id])||fs.existsSync(path.join(cache,id+'.json'))
+}
+function evaluate(text,{fresh=false,onProgress,stopAtMax=false}={}){
+ return Long.assess(text,t=>one(t,fresh),band,version,onProgress,!fresh,{cached:fresh?null:cached,stopAtMax})
 }
 module.exports={version,band,calculate,evaluate,replay,invokeForRetest:(text,dir)=>{if(!dir)throw Error('缺少复测目录');return invoke(text,false,dir)}}

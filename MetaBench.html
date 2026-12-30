@@ -25,7 +25,7 @@ const $=s=>document.getElementById(s)
 function put(e,tag,txt,cl){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cl)n.className=cl;e.append(n);return n}
 function stat(title,n,note){const box=put($('stats'),'div',null,'stat');put(box,'div',title);put(box,'div',n,'number');put(box,'small',note)}
 const pct=(n,d)=>(100*n/d).toFixed(1)+'%'
-$('v').textContent='Judge 2.4.0　·　评分权重 2.2.0'+'　·　'+a.bench
+$('v').textContent='Judge 2.5.0　·　整篇复算　·　评分权重 2.2.0'+'　·　'+a.bench
 stat('留出命中',a.heldOut.hits+' / '+a.total,pct(a.heldOut.hits,a.total)+' 落入用户区间')
 stat('低分组命中',a.heldOut.lowHits+' / '+a.low,'目标 0–19 分')
 stat('高分组命中',a.heldOut.highHits+' / '+a.high,'目标 80–100 分')

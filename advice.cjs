@@ -5,6 +5,11 @@ const F=require('./features.cjs')
 // Editorial patterns select passages only after the score is final.
 // Each rule has one editing purpose, an optional matching model dimension and a priority.
 const patterns=[
+ [6,13,/^(?:可以|不妨)请.{1,10}先看.{1,20}是否都?(?:含|包括|包含)/,'核对条件前绕了一层转述','去掉转述，直接列出需要逐项核对的内容。'],
+ [6,14,/(?:写清|写明|注明|标明)([^，。]{2,22})，以及(.{1,22})是否([^。]{1,12})。?$/,'同一句混写了两项要求','把引用的依据和待确认的条件分开列出。'],
+ [1,11,/^试着把.{2,70}(?:发给|交给|拿给)/,'用模拟操作引出问题','删去开头的演示动作，直接提出对方看完材料后还想知道的问题。'],
+ [2,10,/(?:两种方式|两种情况|两条路径)都(?:应|要|可以|能)/,'两种情形共用一句笼统的要求','把两种情形分别列出来，保留共同的验收条件，逐项记录实测结果。'],
+ [1,10,/^例如.{1,30}，可以把/,'先举例再安排写法','把例子中的具体材料提到句首，直接写它们用来核对什么。'],
  [6,12,/((?:这是|这部分是|本节是)[^。！？]{1,32}[，,])?(?:需要|应当|应该|务必|要|请)(?:重点|分别)?(?:写清|写明|写出|讲清|交代清楚|列出)[^。！？]{0,18}(?:点|项|方面|部分|内容)[。！：:]?/, '写作提示混进了正文','删去写作提示，标题后直接写第一项的具体做法。保留后面的条件和数字。'],
  [5,12,/(?:以避免|为避免|为了避免|以回应|为回应)[^。！？]{1,55}(?:质疑|争议|误解|误读)/,'句尾转向回应预想的质疑','删去末尾的动机说明，保留前面的事实。若需说明依据，补上实际采用的核查步骤。'],
  [5,11,/(?:不能|不意味|不等于|不足以|无法|不代表|并非).{1,65}(?:不能|不意味|不等于|不足以|无法|不代表|并非)/,'一句话连续排除多种解读','把共同的限制合写一次。先写观察到的结果，再交代数据来源和适用范围，保留影响结论的条件。'],
@@ -38,7 +43,7 @@ function advice(text,score,winner,breakdown){
  if(score<=20)return {}
  const clean=M.clean(text)
  const picks=[],seen=new Set()
- const rows=Array.from(clean.matchAll(/[^。！？\n]+[。！？]?/gu),m=>({s:m[0].trim(),at:m.index+m[0].length-m[0].trimStart().length}))
+ const rows=Array.from(clean.matchAll(/[^。！？\n]+[。！？]?/gu),m=>({s:m[0].trim().replace(/^[”’」』]+/u,''),at:m.index+m[0].length-m[0].trimStart().replace(/^[”’」』]+/u,'').length}))
  const candidates=[]
  const examples=rows.filter(r=>/^以.{1,34}为例[，,]/.test(r.s))
  const repeatedIf=rows.filter(r=>/^(?:若|如果|即使|也许|即便|一旦)/.test(r.s)).length>=2
@@ -106,6 +111,14 @@ function advice(text,score,winner,breakdown){
    const [name,rest]=row.s.split('负责')
    const body=rest.split('：')[1]
    if(name.length<32&&body?.startsWith('模型')&&body.length<110)row.action='把“'+name.trim()+'”直接接到操作前。可改为“'+name.trim()+' '+body.slice(2)+'”'
+  }
+  if(row.issue==='核对条件前绕了一层转述'){
+   const m=row.s.match(/^.*?先看(.+?)是否(都?(?:含|包括|包含))([^。]+)。(?:$)/)
+   if(m)row.action='把要核对的内容直接写成问题。可改为“'+m[1]+'是否'+m[2]+m[3]+'？”'
+  }
+  if(row.issue==='同一句混写了两项要求'){
+   const m=row.s.match(/(?:写清|写明|注明|标明)([^，。]{2,22})，以及(.{1,22})是否([^。]{1,12})。?$/)
+   if(m)row.action='分成两项填写。“'+m[1]+'”列实际名称，“'+m[2]+'是否'+m[3]+'”按核对结果填写。'
   }
   seen.add(row.issue);add(row)
   if(picks.length===3)break
