@@ -1,0 +1,15 @@
+.DS_Store
+.cache/
+.env
+.env.*
+openrouter_api.md
+*.key
+*.pem
+*.partial
+*.tmp
+node_modules/
+免费复测*/
+复测*/
+模型响应.json
+复测结果.json
+AI味-*.json

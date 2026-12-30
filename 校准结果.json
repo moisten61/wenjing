@@ -1,0 +1,1760 @@
+{
+  "version": "AI味 Judge 2.2.0",
+  "bench": "AI味 Meta Bench 1.0.0",
+  "benchHash": "dc21b58704369b78ab26a1ae4faa947656666f0247876997bf6894e1da03bd2c",
+  "model": "particle-ai/particle-1:free",
+  "provider": "Particle AI",
+  "total": 23,
+  "requests": 69,
+  "groupCount": 17,
+  "low": 10,
+  "high": 13,
+  "before": {
+    "total": 23,
+    "hits": 20,
+    "misses": [
+      "A01",
+      "A05",
+      "A06"
+    ],
+    "meanDistance": 3.522,
+    "lowHits": 10,
+    "highHits": 10
+  },
+  "fitted": {
+    "total": 23,
+    "hits": 22,
+    "misses": [
+      "A06"
+    ],
+    "meanDistance": 0.261,
+    "lowHits": 10,
+    "highHits": 12
+  },
+  "heldOut": {
+    "total": 23,
+    "hits": 19,
+    "misses": [
+      "H07",
+      "H09",
+      "H10",
+      "A06"
+    ],
+    "meanDistance": 5.043,
+    "lowHits": 7,
+    "highHits": 12
+  },
+  "heldPairAccuracy": 0.977,
+  "pairs": 130,
+  "identical": 16,
+  "medianSpread": 0,
+  "maxSpread": 16,
+  "full": {
+    "lambda": 0.001,
+    "coefficients": [
+      -0.92869822,
+      1.950758142,
+      0.681798251,
+      1.071318463,
+      5.340752253,
+      2.470777357,
+      2.742546671,
+      3.848868528
+    ],
+    "trials": [
+      {
+        "lambda": 0.001,
+        "hits": 19,
+        "meanDistance": 5.043
+      },
+      {
+        "lambda": 0.004,
+        "hits": 17,
+        "meanDistance": 5.13
+      },
+      {
+        "lambda": 0.016,
+        "hits": 17,
+        "meanDistance": 5.565
+      },
+      {
+        "lambda": 0.064,
+        "hits": 11,
+        "meanDistance": 7.826
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "title": "贾国龙与餐饮连锁",
+      "group": "H01",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 1,
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        1,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 1
+    },
+    {
+      "id": "H02",
+      "title": "TRAE 开发指南",
+      "group": "TRAE 产品文档",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 0,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        0,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H03",
+      "title": "向量检索说明",
+      "group": "TRAE 产品文档",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 2,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        0,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H04",
+      "title": "谭秦东的生活",
+      "group": "H04",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 5,
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "AI味": 1,
+      "ok": true,
+      "heldScores": [
+        1,
+        1,
+        1
+      ],
+      "held": 1,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H05",
+      "title": "训练播客模型",
+      "group": "H05",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 0,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        0,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H06",
+      "title": "会话式交互",
+      "group": "H06",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 0,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        0,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H07",
+      "title": "知识依赖与创业",
+      "group": "H07",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 12,
+      "scores": [
+        12,
+        12,
+        12
+      ],
+      "AI味": 12,
+      "ok": true,
+      "heldScores": [
+        55,
+        55,
+        55
+      ],
+      "held": 55,
+      "heldOK": false,
+      "deviation": 36,
+      "spread": 0
+    },
+    {
+      "id": "H08",
+      "title": "持久战",
+      "group": "历史论述",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 0,
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "AI味": 0,
+      "ok": true,
+      "heldScores": [
+        0,
+        0,
+        0
+      ],
+      "held": 0,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "H09",
+      "title": "认识与实践",
+      "group": "历史论述",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 8,
+      "scores": [
+        16,
+        12,
+        12
+      ],
+      "AI味": 12,
+      "ok": true,
+      "heldScores": [
+        27,
+        20,
+        20
+      ],
+      "held": 20,
+      "heldOK": false,
+      "deviation": 1,
+      "spread": 4
+    },
+    {
+      "id": "H10",
+      "title": "指挥员要勤快",
+      "group": "指挥员主题",
+      "target": [
+        0,
+        19
+      ],
+      "baseline": 4,
+      "scores": [
+        4,
+        4,
+        4
+      ],
+      "AI味": 4,
+      "ok": true,
+      "heldScores": [
+        32,
+        30,
+        30
+      ],
+      "held": 30,
+      "heldOK": false,
+      "deviation": 11,
+      "spread": 0
+    },
+    {
+      "id": "A01",
+      "title": "泰信 SEO 与 GEO",
+      "group": "A01",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 62,
+      "scores": [
+        94,
+        93,
+        100
+      ],
+      "AI味": 94,
+      "ok": true,
+      "heldScores": [
+        85,
+        83,
+        99
+      ],
+      "held": 85,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 7
+    },
+    {
+      "id": "A02",
+      "title": "BISA 假评检测",
+      "group": "BISA 方法",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 95,
+      "scores": [
+        99,
+        99,
+        99
+      ],
+      "AI味": 99,
+      "ok": true,
+      "heldScores": [
+        99,
+        99,
+        99
+      ],
+      "held": 99,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A03",
+      "title": "踏脚石读书卡片",
+      "group": "A03",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 99,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A04",
+      "title": "白鹭岛玩法设计",
+      "group": "游戏设计",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 100,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A05",
+      "title": "AI 游戏创作",
+      "group": "游戏设计",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 73,
+      "scores": [
+        99,
+        99,
+        100
+      ],
+      "AI味": 99,
+      "ok": true,
+      "heldScores": [
+        99,
+        99,
+        99
+      ],
+      "held": 99,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 1
+    },
+    {
+      "id": "A06",
+      "title": "评论编码分歧",
+      "group": "评论标注质检",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 24,
+      "scores": [
+        82,
+        66,
+        74
+      ],
+      "AI味": 74,
+      "ok": false,
+      "heldScores": [
+        18,
+        8,
+        12
+      ],
+      "held": 12,
+      "heldOK": false,
+      "deviation": 68,
+      "spread": 16
+    },
+    {
+      "id": "A7A",
+      "title": "薪资谈判",
+      "group": "A7A",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 100,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A8A",
+      "title": "冲突与石油供应",
+      "group": "A8A",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 92,
+      "scores": [
+        98,
+        99,
+        100
+      ],
+      "AI味": 99,
+      "ok": true,
+      "heldScores": [
+        98,
+        99,
+        100
+      ],
+      "held": 99,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 2
+    },
+    {
+      "id": "A7B",
+      "title": "标注质检流程",
+      "group": "评论标注质检",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 80,
+      "scores": [
+        94,
+        94,
+        94
+      ],
+      "AI味": 94,
+      "ok": true,
+      "heldScores": [
+        80,
+        80,
+        80
+      ],
+      "held": 80,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A8B",
+      "title": "虚假论文检测综述",
+      "group": "A8B",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 100,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A09",
+      "title": "短视频与绩点",
+      "group": "A09",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 99,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    },
+    {
+      "id": "A10",
+      "title": "如何做好一名师长",
+      "group": "指挥员主题",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 87,
+      "scores": [
+        99,
+        100,
+        99
+      ],
+      "AI味": 99,
+      "ok": true,
+      "heldScores": [
+        99,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 1
+    },
+    {
+      "id": "A11",
+      "title": "分组与划分协议",
+      "group": "BISA 方法",
+      "target": [
+        80,
+        100
+      ],
+      "baseline": 98,
+      "scores": [
+        100,
+        100,
+        100
+      ],
+      "AI味": 100,
+      "ok": true,
+      "heldScores": [
+        100,
+        100,
+        100
+      ],
+      "held": 100,
+      "heldOK": true,
+      "deviation": 0,
+      "spread": 0
+    }
+  ],
+  "folds": [
+    {
+      "group": "A01",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A01"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.532014128,
+        1.141308066,
+        0.812619577,
+        1.414085613,
+        5.606172684,
+        2.218252059,
+        2.955614278,
+        3.469005845
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 17,
+          "meanDistance": 5.045
+        },
+        {
+          "lambda": 0.004,
+          "hits": 17,
+          "meanDistance": 5.182
+        },
+        {
+          "lambda": 0.016,
+          "hits": 17,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 7.5
+        }
+      ]
+    },
+    {
+      "group": "A03",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A03"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.916190172,
+        1.972437808,
+        0.683037657,
+        1.061940361,
+        5.43678357,
+        2.477161906,
+        2.778320329,
+        3.886679657
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.409
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.455
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.909
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.136
+        }
+      ]
+    },
+    {
+      "group": "A09",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A09"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.909652804,
+        1.970372946,
+        0.685818399,
+        1.070675798,
+        5.43640074,
+        2.48282183,
+        2.774655602,
+        3.889400195
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.409
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.318
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.864
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.273
+        }
+      ]
+    },
+    {
+      "group": "A7A",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A7A"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.908203831,
+        1.970529852,
+        0.687854936,
+        1.072239738,
+        5.436919014,
+        2.482631628,
+        2.774785715,
+        3.889558857
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.318
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.773
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.091
+        }
+      ]
+    },
+    {
+      "group": "A8A",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A8A"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.904615912,
+        1.963553611,
+        0.679347345,
+        1.084366682,
+        5.41907127,
+        2.445716911,
+        2.739494358,
+        3.868907033
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 17,
+          "meanDistance": 5.682
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.727
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 6.227
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 8.318
+        }
+      ]
+    },
+    {
+      "group": "A8B",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A8B"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.9069236,
+        1.971009299,
+        0.687849282,
+        1.072938033,
+        5.436143804,
+        2.480142865,
+        2.774940142,
+        3.887988513
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.955
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 8.5
+        }
+      ]
+    },
+    {
+      "group": "BISA 方法",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10"
+      ],
+      "excluded": [
+        "A02",
+        "A11"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.871476638,
+        2.057873062,
+        0.685185857,
+        1.087103244,
+        5.505387667,
+        2.39236518,
+        2.783615237,
+        3.88467806
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 16,
+          "meanDistance": 6.19
+        },
+        {
+          "lambda": 0.004,
+          "hits": 15,
+          "meanDistance": 6.381
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 6.952
+        },
+        {
+          "lambda": 0.064,
+          "hits": 12,
+          "meanDistance": 8.714
+        }
+      ]
+    },
+    {
+      "group": "H01",
+      "included": [
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H01"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.022921306,
+        1.97035122,
+        0.697381417,
+        1.0778621,
+        5.417086673,
+        2.494886803,
+        2.712888015,
+        3.913486323
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.273
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 5.955
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.409
+        }
+      ]
+    },
+    {
+      "group": "H04",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H04"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.007524883,
+        1.888013651,
+        0.720607172,
+        1.089538429,
+        5.331028309,
+        2.553298269,
+        2.591144935,
+        3.95536575
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.318
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.864
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 7.818
+        }
+      ]
+    },
+    {
+      "group": "H05",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H05"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.024727735,
+        1.973692765,
+        0.694582503,
+        1.074506641,
+        5.444450445,
+        2.501787912,
+        2.770963979,
+        3.900950763
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 5.182
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.318
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.909
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.409
+        }
+      ]
+    },
+    {
+      "group": "H06",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H06"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.020410677,
+        1.980879823,
+        0.693581836,
+        1.073307357,
+        5.437263707,
+        2.494831993,
+        2.774661199,
+        3.892752152
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 19,
+          "meanDistance": 5.136
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.364
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 5.955
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.455
+        }
+      ]
+    },
+    {
+      "group": "H07",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H07"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        1.444440643,
+        2.078356292,
+        0.601574121,
+        1.248462371,
+        3.09165319,
+        2.274920512,
+        4.36132071,
+        3.447989701
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 20,
+          "meanDistance": 3.909
+        },
+        {
+          "lambda": 0.004,
+          "hits": 18,
+          "meanDistance": 3.591
+        },
+        {
+          "lambda": 0.016,
+          "hits": 17,
+          "meanDistance": 4.045
+        },
+        {
+          "lambda": 0.064,
+          "hits": 12,
+          "meanDistance": 6.5
+        }
+      ]
+    },
+    {
+      "group": "TRAE 产品文档",
+      "included": [
+        "H01",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H02",
+        "H03"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.110287872,
+        1.99267714,
+        0.709467281,
+        1.072871419,
+        5.54046679,
+        2.533764699,
+        2.850380161,
+        3.906089066
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 17,
+          "meanDistance": 7.429
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 7.143
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 7.333
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 8.857
+        }
+      ]
+    },
+    {
+      "group": "历史论述",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "H08",
+        "H09"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -0.718183206,
+        1.768236718,
+        0.533387054,
+        1.201844485,
+        5.624313819,
+        2.06514832,
+        2.015155878,
+        4.10591957
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 18,
+          "meanDistance": 6.857
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 6.143
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 6.286
+        },
+        {
+          "lambda": 0.064,
+          "hits": 10,
+          "meanDistance": 8.238
+        }
+      ]
+    },
+    {
+      "group": "指挥员主题",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A11"
+      ],
+      "excluded": [
+        "H10",
+        "A10"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.752261756,
+        2.149154343,
+        0.648193562,
+        0.55793509,
+        5.793887196,
+        2.691981892,
+        2.560628898,
+        3.0051081
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 19,
+          "meanDistance": 4.429
+        },
+        {
+          "lambda": 0.004,
+          "hits": 17,
+          "meanDistance": 4.81
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 5.857
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 7.952
+        }
+      ]
+    },
+    {
+      "group": "游戏设计",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A06",
+        "A7A",
+        "A8A",
+        "A7B",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A04",
+        "A05"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.0427652,
+        1.983248549,
+        0.663285808,
+        0.908689505,
+        5.497762923,
+        2.518955106,
+        2.798115347,
+        3.951714398
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 17,
+          "meanDistance": 5.81
+        },
+        {
+          "lambda": 0.004,
+          "hits": 16,
+          "meanDistance": 5.476
+        },
+        {
+          "lambda": 0.016,
+          "hits": 15,
+          "meanDistance": 6
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 8.143
+        }
+      ]
+    },
+    {
+      "group": "评论标注质检",
+      "included": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A7A",
+        "A8A",
+        "A8B",
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "excluded": [
+        "A06",
+        "A7B"
+      ],
+      "lambda": 0.001,
+      "coefficients": [
+        -1.506893153,
+        2.43150158,
+        0.375774704,
+        1.618552517,
+        1.943425722,
+        3.872779957,
+        1.996553472,
+        3.49870497
+      ],
+      "trials": [
+        {
+          "lambda": 0.001,
+          "hits": 19,
+          "meanDistance": 1.095
+        },
+        {
+          "lambda": 0.004,
+          "hits": 18,
+          "meanDistance": 1.524
+        },
+        {
+          "lambda": 0.016,
+          "hits": 16,
+          "meanDistance": 2.571
+        },
+        {
+          "lambda": 0.064,
+          "hits": 11,
+          "meanDistance": 5.619
+        }
+      ]
+    }
+  ]
+}

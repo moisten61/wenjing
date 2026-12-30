@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文镜 · AI味评审使用指南</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{--ink:#172e34;--mut:#536b71;--green:#12645c;--line:#d5e1dd;--tint:#edf6f2;margin:0;background:#f2f5f2;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(900px,95%);margin:auto}nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:17px 0;justify-content:center}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}nav a{text-decoration:none;font-weight:550}a:hover{text-decoration:underline}
+section{background:white;padding:42px 65px 55px;margin-bottom:28px;border:1px solid var(--line);border-radius:14px}
+header,footer,.measure{display:flex;justify-content:space-between;align-items:center;gap:12px}header{font-size:.9em;color:var(--mut);padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.3em;color:var(--green);font-weight:650}
+.brand i{background:var(--green);border-radius:8px;display:flex;width:31px;height:31px;gap:4px;align-items:center;justify-content:center}
+.brand i:before,.brand i:after,.brand i b{content:"";display:block;width:2px;background:white;height:9px;border-radius:3px}.brand i b{height:19px}.brand i:after{height:13px}
+h1,h2,h3{line-height:1.35;margin:0;text-wrap:balance}h1,h2{font-size:2.1em;margin:26px 0 12px;letter-spacing:-.025em}h3{font-size:1.2em;margin:23px 0 10px;color:var(--green)}p{margin:7px 0}strong,b{font-weight:620}
+.lead{font-size:1.08em;color:var(--mut)}ol{list-style:none;padding:0;margin:10px 0;counter-reset:item}li{position:relative;margin:12px 0;padding-left:39px;counter-increment:item}
+li:before{content:counter(item);position:absolute;top:2px;left:0;color:var(--green);background:var(--tint);width:26px;height:26px;line-height:26px;font-weight:650;text-align:center;border-radius:50%}
+code,pre{font: .91em/1.62 "SFMono-Regular",Menlo,monospace;overflow-wrap:anywhere}
+code{background:#f0f4f2;border-radius:4px;padding:2px 4px}pre{margin:10px 0;background:#163f40;color:#f1faf7;padding:12px 17px;border-radius:8px;white-space:pre-wrap}
+.measure{margin:19px 0 12px;gap:5px;align-items:stretch}.measure div{border-top:6px solid #409887;padding:8px 5px 0;flex:1}
+.measure div:nth-child(2){border-color:#d6b468;flex:2.2}.measure div:last-child{border-color:#cf7a57}
+.measure b,.measure span{display:block}.measure span{font-size:.91em;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.96em}th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--tint);color:var(--green)}td:first-child{font-weight:550;width:23%}
+.focus{padding:14px 18px;margin:15px 0 0;background:var(--tint);border-left:3px solid var(--green)}.focus p{margin:3px 0}
+blockquote{margin:10px 0;padding:10px 15px;background:#f7f5ee;border-left:3px solid #b48b3b}
+footer{display:none}small{font-size:.89em;color:var(--mut)}.example{color:var(--green);font-size:1.16em;font-weight:650}
+@media screen and (max-width:660px){body{font-size:15px}section{padding:22px 18px;border-radius:9px}h1,h2{font-size:1.65em}nav{gap:18px;font-size:14px}header{font-size:13px}td:first-child{width:28%}th,td{padding:7px 5px}.measure{flex-direction:column;gap:10px}.measure div{display:flex;justify-content:space-between;border-top-width:4px}.focus{padding:10px 12px}pre{font-size:12px;padding:10px}td{overflow-wrap:anywhere}}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;font-size:15px;line-height:1.63;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav{display:none}main{width:auto}
+section{margin:0;padding:14mm 17mm 17mm;width:210mm;min-height:296.8mm;break-after:page;position:relative;border:0;border-radius:0}section:last-child{break-after:auto}
+header{padding-bottom:12px}h1,h2{margin:20px 0 10px}h3{margin:18px 0 8px}li{margin:10px 0}th,td{padding:6px 9px}
+#read{line-height:1.55}#read th,#read td{padding:4.5px 9px}#read .focus{padding:10px 16px;margin-top:10px}#read .focus p{margin:1px 0}
+#setup td:first-child{width:30%}#setup{line-height:1.58}#setup pre{padding:10px 16px}
+footer{display:flex;position:absolute;bottom:10mm;left:17mm;right:17mm;border-top:1px solid var(--line);padding-top:9px;font-size:12px;color:var(--mut)}
+}
+</style></head>
+<body><nav aria-label="目录"><a href="#start">开始评分</a><a href="#read">读懂结果</a><a href="#setup">配置与复测</a></nav>
+<main>
+<section id="start">
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.3.0</span></header>
+<h1>文镜使用指南</h1>
+<p class="lead">文镜用 0 至 100 分描述一段文字的 AI 味。分数越高，模板化表达越明显。评分依据是文本中的措辞、句式和段落结构。</p>
+<h3>第一次使用</h3>
+<ol>
+<li><strong>启动程序。</strong>在 Mac 上解压完整程序包，打开 AIwei 文件夹，双击「启动AI味.command」。保留终端窗口，浏览器会打开本机评分页。</li>
+<li><strong>先试一篇。</strong>点击「试用第 23 题」，离线复算《分组与划分协议》。页面应显示 100 分和 3 条改进意见。此步骤只读取程序包里的模型记录。</li>
+<li><strong>评自己的文字。</strong>点击「清空」，粘贴一篇正文，保留原有分段。点击「评估 AI 味」或按 <span style="white-space:nowrap">⌘ + Enter</span>。首次评审新文本需要联网和 OpenRouter 密钥，详见「配置与复测」。</li>
+<li><strong>保存结果。</strong>在结果末尾点击「导出结果」，保存 JSON 文件。改稿后再测一次，分别保留两个版本。用完后在启动程序的终端按 Control + C。</li>
+</ol>
+<h3>分数怎么看</h3>
+<div class="measure">
+<div><b>0–19 分　淡</b><span>不显示建议</span></div>
+<div><b>20–79 分　混合</b><span>从 21 分起显示改进意见</span></div>
+<div><b>80–100 分　浓</b><span>显示改进意见</span></div>
+</div>
+<p>文镜取三次评分的中位数。最终分数<strong>高于 20 分</strong>时列出 1 至 3 条改进意见。正好 20 分归入混合区间，仍只显示评分和依据。</p>
+<h3>结果来自哪里</h3>
+<table><thead><tr><th>页面标识</th><th>评分过程</th></tr></thead><tbody>
+<tr><td>免费 API 实测</td><td>新文本经 OpenRouter 发给 Particle AI，收齐三次有效响应后出分。</td></tr>
+<tr><td>本机缓存</td><td>相同请求复用本机保存的三次响应。只改排版可能仍命中缓存。</td></tr>
+<tr><td>Meta Bench 复算</td><td>用程序包里保存的模型响应重新计分。23 篇基准原文均支持离线复算。</td></tr>
+</tbody></table>
+<div class="focus"><strong>提交前检查正文。</strong>先移除不适合交给外部服务的姓名、联系方式和内部资料。单次上限为清理格式后的 75,000 个字符，长文可按章节分别评审。</div>
+<footer><span>文镜　/　开始评分</span><span>01　/　03</span></footer>
+</section>
+<section id="read">
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.3.0</span></header>
+<h2>从分数找到要改的句子</h2>
+<p>先看「三次评分」和「模型判读」。若得分跨区间，展开「查看综合计分明细」，核对主要加减分项。导出文件可逐条比较三次判读。</p>
+<h3>八个维度分别看什么</h3>
+<table><thead><tr><th>模型特征</th><th>阅读原文时可以检查的地方</th></tr></thead><tbody>
+<tr><td>段落套用</td><td>不同段落是否反复按同一个顺序讲材料？</td></tr>
+<tr><td>讲解引导</td><td>进入正题前，是否频繁提醒读者接下来要注意什么？</td></tr>
+<tr><td>刻意配对</td><td>两项内容之间有实质比较，还是只为句式对称？</td></tr>
+<tr><td>段尾收束</td><td>每段是否都用一句启示、收益或行动建议收尾？</td></tr>
+<tr><td>泛化填充</td><td>换掉文中的对象，这句评价是否仍然适用？</td></tr>
+<tr><td>反复设限</td><td>同一个适用条件是否在几句话里反复出现？</td></tr>
+<tr><td>写作指令</td><td>正文里是否留有写给作者的提纲或写作要求？</td></tr>
+<tr><td>生硬压缩</td><td>一句话塞进多个动作后，执行者和对象是否仍然清楚？</td></tr>
+</tbody></table>
+<p>模型对每项给出 0 至 4 级。程序结合八项等级、行文类型和原文统计计分。明细中的正值推高总分，负值拉低总分。各项加权值与基准值相加后，经逻辑函数换算成百分制。</p>
+<h3>两次实际评审</h3>
+<p><span class="example">2 分</span>　<strong>小说片段</strong>　免费 API 实测三次均为 2 分。人物的回忆与反问推动叙述，八项等级均为 0。自然语气与时体是主要减分项，页面没有改进意见。</p>
+<p><span class="example">100 分</span>　<strong>分组与划分协议</strong>　第 23 题三次均为 100 分。中位数对应的模型仅将「讲解引导」评为 1 级。原文统计中，「程序与解释用语」和「提纲和推论结构」是主要加分项。</p>
+<blockquote>3.3 分组与划分协议：这是实验可信度的核心，需要写清四点。</blockquote>
+<p>点击「定位原文」选中上句。保留标题，删去写作提示，直接交代各库的分组单位。</p>
+<div class="focus"><strong>改写示例</strong><p>3.3 分组与划分协议</p><p>Ott 按酒店分组，四城酒店按城市分组，SBU 按作者分组，两个书评库按书目分组。</p></div>
+<p>改进意见由本地规则生成。保留数字、术语和条件，修改后用相同范围的正文复测。</p>
+<footer><span>文镜　/　读懂结果</span><span>02　/　03</span></footer>
+</section>
+<section id="setup">
+<header><span class="brand"><i><b></b></i>文镜</span><span>AI味评审　/　2.3.0</span></header>
+<h2>配置与复测</h2>
+<h3>在另一台 Mac 上启动</h3>
+<p>安装 <a href="https://nodejs.org/zh-cn/download">Node.js</a> 20 或更高版本。实测版本为 22。已有密钥配置的电脑可直接双击启动。首次配置时，前往 <a href="https://openrouter.ai/settings/keys">OpenRouter 密钥管理页</a> 创建密钥。</p>
+<p>在终端进入 AIwei 文件夹，逐行执行下列命令。运行第一行后粘贴密钥并按回车，输入内容会隐藏。后两行在当前终端启用密钥并打开评分页。</p>
+<pre>read -rs "OPENROUTER_API_KEY?OpenRouter API Key: "
+export OPENROUTER_API_KEY
+node run.cjs --open</pre>
+<p>这组命令适用于 macOS 的 zsh。若使用密钥文件，将 <code>OPENROUTER_KEY_FILE</code> 设为该文件的绝对路径。文镜固定调用 <code>particle-ai/particle-1:free</code>，关闭付费回退。</p>
+<h3>离线复算和联网复测</h3>
+<table><thead><tr><th>入口</th><th>用途</th></tr></thead><tbody>
+<tr><td>MetaBench.html</td><td>展开任一行，查看原文、评分、模型判读和改进意见。</td></tr>
+<tr><td>一键校准.command</td><td>用已保存的 69 条响应复现评分权重。「复算23篇.command」执行相同操作。</td></tr>
+<tr><td>免费复测23篇.command</td><td>联网重评 23 篇。结果存入「免费复测」，支持续跑。</td></tr>
+</tbody></table>
+<p>Meta Bench 包含 10 篇低分样本和 13 篇高分样本。校准后有 22 篇落入指定区间。按来源或主题分成 17 组，轮流留出一组做测试，共有 19 篇命中。</p>
+<h3>常见问题</h3>
+<p><strong>按钮是灰色的。</strong>关闭直接打开的 AI味.html，双击「启动AI味.command」。若终端提示找不到 node，先安装 Node.js。</p>
+<p><strong>服务返回错误。</strong>401 时检查密钥，402 时查看 <a href="https://openrouter.ai/settings/credits">OpenRouter 账户余额</a>。429 表示免费线路限流，稍后重新提交相同正文，程序会复用已保存的有效响应。</p>
+<p><strong>想给相同正文重新打分。</strong>在程序目录执行 <code>node run.cjs --fresh 正文.txt</code>。本次会联网重新评审，旧缓存仍然保留。</p>
+<p><strong>保存评审记录。</strong>导出 JSON 后查看 scores、reason、breakdown 和 suggestions，分别对应三次得分、判读理由、计分明细和改进意见。导出文件含原文引句，分享前请检查内容。</p>
+<footer><span>文镜　/　配置与复测</span><span>03　/　03</span></footer>
+</section>
+</main></body></html>

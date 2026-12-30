@@ -1,0 +1,1772 @@
+{
+  "5ae9f12324c4c0be1dc4e3ab8220719de1b9ea71114f10d2ccc419d8b52f6553": [
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        5
+      ],
+      "reason": "以1999年贾国龙进京的具体经历开篇，接时代背景与行业设问，事件和背景连续推进，属报道式自然叙述。",
+      "requestId": "gen-1798645768-p7kLz1NLkBT7YYcplvJ0",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645768,
+      "cost": 0,
+      "inputId": "5ae9f12324c4c0be1dc4e3ab8220719de1b9ea71114f10d2ccc419d8b52f6553"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5,
+        6
+      ],
+      "reason": "以贾国龙1999年进京的具体经历和餐饮业扩张难题为主线，时间、人物与行业背景连续推进，设问服务于叙述而非教学或升华。",
+      "requestId": "gen-1798645871-WrUeS5QQzugIE3v14DCn",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645871,
+      "cost": 0,
+      "inputId": "5ae9f12324c4c0be1dc4e3ab8220719de1b9ea71114f10d2ccc419d8b52f6553"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以贾国龙的具体经历和时间地点推进，穿插行业背景与问题，属连续事件叙述。",
+      "requestId": "gen-1798646007-KNYBubjefHbb6QrjBUcz",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798646007,
+      "cost": 0,
+      "inputId": "5ae9f12324c4c0be1dc4e3ab8220719de1b9ea71114f10d2ccc419d8b52f6553"
+    }
+  ],
+  "ef198fb81fc2ffa72870fe8b58b0264a8859677193a720c28a05a71b26a62578": [
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        15
+      ],
+      "reason": "产品帮助文档，直接说明功能、费用、配额和操作步骤，按使用需求组织，无额外加工。",
+      "requestId": "gen-1798645621-7wEN3MzhyepQ0e1IYzhU",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645621,
+      "cost": 0,
+      "inputId": "ef198fb81fc2ffa72870fe8b58b0264a8859677193a720c28a05a71b26a62578"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        15
+      ],
+      "reason": "全文按功能、费用、配额、操作步骤组织，直接说明界面操作与限制，无教学包装或反复归纳。",
+      "requestId": "gen-1798645764-Sm3T9CgxUnYkpSSifnRN",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645764,
+      "cost": 0,
+      "inputId": "ef198fb81fc2ffa72870fe8b58b0264a8859677193a720c28a05a71b26a62578"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        14
+      ],
+      "reason": "全文按功能、费用、配额和操作步骤组织，直接说明界面操作与使用条件，无额外教学包装或反复归纳。",
+      "requestId": "gen-1798645847-bjE826oG5PYnB4vd1ntj",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645847,
+      "cost": 0,
+      "inputId": "ef198fb81fc2ffa72870fe8b58b0264a8859677193a720c28a05a71b26a62578"
+    }
+  ],
+  "0bca8e458363b717c8f9f697fd65b8e621e9a0373bc048f9aec69a7b927cd865": [
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "reason": "以功能概述、使用条件和应用场景组织，直接说明向量化能力、限制与用途，属产品帮助中心条目。",
+      "requestId": "gen-1798644934-FXzr1nsRCsnQoy8ExX2T",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644934,
+      "cost": 0,
+      "inputId": "0bca8e458363b717c8f9f697fd65b8e621e9a0373bc048f9aec69a7b927cd865"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5
+      ],
+      "reason": "直接介绍产品功能、操作条件和应用场景，以帮助用户理解和使用，无额外教学包装或写作指令。",
+      "requestId": "gen-1798644975-TiB1rB27dzSM50gWndU1",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644975,
+      "cost": 0,
+      "inputId": "0bca8e458363b717c8f9f697fd65b8e621e9a0373bc048f9aec69a7b927cd865"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        5,
+        6
+      ],
+      "reason": "以功能入口、权限条件、向量化示例和应用场景直接说明产品用法，属帮助中心条目；比喻和退货检索例子是局部教学包装。",
+      "requestId": "gen-1798644985-MNW3WVmtJILalyhD4R4Q",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644985,
+      "cost": 0,
+      "inputId": "0bca8e458363b717c8f9f697fd65b8e621e9a0373bc048f9aec69a7b927cd865"
+    }
+  ],
+  "7fdfe2b60846ad8ca8586f84244a85a1b9b53267b7425c1db530f9ccb1b37c83": [
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以具体时间、地点和日常细节连续报道人物近况，无预设分类或反复收束，呈现自然叙述的语势。",
+      "requestId": "gen-1798645624-cz9X5umhEGXEmxMORCWL",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645624,
+      "cost": 0,
+      "inputId": "7fdfe2b60846ad8ca8586f84244a85a1b9b53267b7425c1db530f9ccb1b37c83"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以具体时间、地点和日常细节推进，写记者来访、出租屋陈设、透析时长与兼职，属于连续生活状态的自然叙述。",
+      "requestId": "gen-1798645787-BhSNfWGrl00XTI9AcIWj",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645787,
+      "cost": 0,
+      "inputId": "7fdfe2b60846ad8ca8586f84244a85a1b9b53267b7425c1db530f9ccb1b37c83"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以具体人物、时间、居住环境和透析安排推进，细节自然，无教学包装或反复归纳。",
+      "requestId": "gen-1798645967-UKelHArX15Pmhrr4Lx0o",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645967,
+      "cost": 0,
+      "inputId": "7fdfe2b60846ad8ca8586f84244a85a1b9b53267b7425c1db530f9ccb1b37c83"
+    }
+  ],
+  "ad062df8b1c77eec0538989741242f408e114a89acc8eb0fd8a2dc89290fb2f7": [
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        7,
+        10,
+        16
+      ],
+      "reason": "以第一人称连续叙述上手训练模型的花费、速度、过拟合等具体经历和意外结果，带个人感慨与插话，属自然叙述。",
+      "requestId": "gen-1798645628-XElBOzuN6tBCV4ctQqK1",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645628,
+      "cost": 0,
+      "inputId": "ad062df8b1c77eec0538989741242f408e114a89acc8eb0fd8a2dc89290fb2f7"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        7,
+        10,
+        16
+      ],
+      "reason": "以第一人称连续叙述自己上手训模型的经历，有具体花费、时间、过拟合等意外细节，属自然叙述。",
+      "requestId": "gen-1798645790-YoRkTDL5GJPgg4w0Lk7e",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645790,
+      "cost": 0,
+      "inputId": "ad062df8b1c77eec0538989741242f408e114a89acc8eb0fd8a2dc89290fb2f7"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        7,
+        10,
+        16
+      ],
+      "reason": "以第一人称连续叙述自己上手训模型的经历，有具体花费、时间、过拟合等意外细节，属自然叙述。",
+      "requestId": "gen-1798645899-PvloMeg7CMjmpCxEfX2c",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645899,
+      "cost": 0,
+      "inputId": "ad062df8b1c77eec0538989741242f408e114a89acc8eb0fd8a2dc89290fb2f7"
+    }
+  ],
+  "b81335169b2fc1896d56e71be467b97dafa04becb1626f215d21b6198457d2ed": [
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5
+      ],
+      "reason": "以ChatGPT发布为引子，用“热恋”“主宰”等带褒贬和反讽的行业评论语势，逐层推进到会话式交互弊端的论辩。",
+      "requestId": "gen-1798645616-38pplobW1ftkc2jvBa7V",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645616,
+      "cost": 0,
+      "inputId": "b81335169b2fc1896d56e71be467b97dafa04becb1626f215d21b6198457d2ed"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5
+      ],
+      "reason": "以行业评论口吻推进，用“热恋”“冷静”“主宰”等褒贬修辞和时代用语，先列举尝试再转折质疑，属论辩性评论。",
+      "requestId": "gen-1798645866-2dRCJyXcOfXa4Ri1LXbr",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645866,
+      "cost": 0,
+      "inputId": "b81335169b2fc1896d56e71be467b97dafa04becb1626f215d21b6198457d2ed"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5
+      ],
+      "reason": "以ChatGPT发布为引子，用“热恋”“冷静”“主宰”等带褒贬和反讽的行业评论口吻，先列尝试再转折指出弊端，属原生论辩。",
+      "requestId": "gen-1798645960-rSWnQUVXWmmtkP0zQR3Q",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645960,
+      "cost": 0,
+      "inputId": "b81335169b2fc1896d56e71be467b97dafa04becb1626f215d21b6198457d2ed"
+    }
+  ],
+  "a33fc6bb3db72f0558f22b0056e241bd95b2482153cd49a38d69cbd4f526bb33": [
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3
+      ],
+      "reason": "以研究问题、方法、结果和机制解释直接推进，无教学铺垫或面向写手的组织痕迹。",
+      "requestId": "gen-1798645631-0VLTAQ3mOJh4puLxX39s",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645631,
+      "cost": 0,
+      "inputId": "a33fc6bb3db72f0558f22b0056e241bd95b2482153cd49a38d69cbd4f526bb33"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        5
+      ],
+      "reason": "以研究问题开篇，直接报告数据方法、结果与机制解释，无教学铺垫或面向写手的组织痕迹。",
+      "requestId": "gen-1798645706-gQwW5RGIp30XtPLdwrI8",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645706,
+      "cost": 0,
+      "inputId": "a33fc6bb3db72f0558f22b0056e241bd95b2482153cd49a38d69cbd4f526bb33"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        5
+      ],
+      "reason": "以研究问题、数据方法、结果和机制解释直接推进，无教学铺垫或写作指导痕迹。",
+      "requestId": "gen-1798645795-VRLDJZT04keqebC6ZWJS",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645795,
+      "cost": 0,
+      "inputId": "a33fc6bb3db72f0558f22b0056e241bd95b2482153cd49a38d69cbd4f526bb33"
+    }
+  ],
+  "4e24c27f9fbaa256843203fb335348b84701719b23c2eb3b0366e775b4eb4032": [
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        5,
+        8,
+        13,
+        14
+      ],
+      "reason": "以连续设问和驳论推进，先摆出亡国论与速胜论，再逐层反驳并归结为持久战，带讲话口吻和时代用语。",
+      "requestId": "gen-1798645702-DZFMHHPCAfefTAgtWP18",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645702,
+      "cost": 0,
+      "inputId": "4e24c27f9fbaa256843203fb335348b84701719b23c2eb3b0366e775b4eb4032"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "reason": "以“亡国论/速胜论”为驳论对象，连续设问、引述反例并逐层推演，带“近视眼”“空谈”等褒贬和口述式问答，是典型原生论辩。",
+      "requestId": "gen-1798645891-fpG1WUrqXA4ln2r28Ov7",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645891,
+      "cost": 0,
+      "inputId": "4e24c27f9fbaa256843203fb335348b84701719b23c2eb3b0366e775b4eb4032"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        5,
+        8,
+        13,
+        14
+      ],
+      "reason": "连续设问推进，直接驳“亡国论”“速胜论”，用“性急的朋友们”等褒贬口吻和“例如说”逐层论辩，是典型原生论辩。",
+      "requestId": "gen-1798645978-vvrSjl7tQHPAhqe2RZsF",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645978,
+      "cost": 0,
+      "inputId": "4e24c27f9fbaa256843203fb335348b84701719b23c2eb3b0366e775b4eb4032"
+    }
+  ],
+  "55512bb95dbf38066552c39ffee5121c3fe781abc9131d081a797eeb0639c570": [
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        4
+      ],
+      "reason": "以“首先”“因此”“其中”等推进概念，长句层层推演，带理论论辩和时代用语，非教学包装。",
+      "requestId": "gen-1798645642-z7bzdHTcFWTxYPoyT2Xk",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645642,
+      "cost": 0,
+      "inputId": "55512bb95dbf38066552c39ffee5121c3fe781abc9131d081a797eeb0639c570"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3
+      ],
+      "reason": "以“首先”“因此”“其中”逐层推演实践与认识的关系，反复用生产活动、阶级社会等概念推进论辩，带理论文章口吻。",
+      "requestId": "gen-1798645802-bwcqbqzSNEd9EOh39Xaw",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645802,
+      "cost": 0,
+      "inputId": "55512bb95dbf38066552c39ffee5121c3fe781abc9131d081a797eeb0639c570"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3
+      ],
+      "reason": "以“马克思主义者认为”展开概念推演，用“首先”“因此”“总之”逐层论证实践与认识关系，并带阶级分析用语，属理论论辩语势。",
+      "requestId": "gen-1798645975-V9l2NgE7LBJdOiU11miS",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645975,
+      "cost": 0,
+      "inputId": "55512bb95dbf38066552c39ffee5121c3fe781abc9131d081a797eeb0639c570"
+    }
+  ],
+  "d6ae37a35f188048417533191a401d19c75e21e6920d7e086ccc625a6352b6b2": [
+    {
+      "profile": "原生论辩",
+      "levels": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        5
+      ],
+      "reason": "以“比如”“又比方说”连续设例，反复用“懒”推进劝诫，并带“机会主义者”“牛皮糖式干部”等口述褒贬，是面向听众的论辩。",
+      "requestId": "gen-1798645646-R0GYtvFROQrtKFVJk5hM",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645646,
+      "cost": 0,
+      "inputId": "d6ae37a35f188048417533191a401d19c75e21e6920d7e086ccc625a6352b6b2"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        6
+      ],
+      "reason": "以“勤快/懒”反复告诫军事指挥员，夹“又比方说”“搞鸡蛋煮面吃”“牛皮糖式干部”等口述、反讽和褒贬，逐层推进而非教学清单。",
+      "requestId": "gen-1798645820-VC9wpF3rnwRLZnGOPwXI",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645820,
+      "cost": 0,
+      "inputId": "d6ae37a35f188048417533191a401d19c75e21e6920d7e086ccc625a6352b6b2"
+    },
+    {
+      "profile": "原生论辩",
+      "levels": [
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        5
+      ],
+      "reason": "以“比如”“又比方说”连续举例，用“三十六计，走为上策”“牛皮糖式干部”等口述化褒贬和重复劝诫推进“勤快”论点，是面向军事指挥员的论辩讲话。",
+      "requestId": "gen-1798645986-ypvvrtmQ5LgnIPUE9Cw8",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645986,
+      "cost": 0,
+      "inputId": "d6ae37a35f188048417533191a401d19c75e21e6920d7e086ccc625a6352b6b2"
+    }
+  ],
+  "f5cf48ca60b4721dfb8da2b6920f4f2267f8c2ea462c4978568e75938016c0b1": [
+    {
+      "profile": "实用说明",
+      "levels": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        5,
+        6,
+        8,
+        9
+      ],
+      "reason": "以泰信获客为对象，分SEO/GEO解释搜索与AI检索机制，并给出改标题、写案例等可执行做法，按使用需求组织。",
+      "requestId": "gen-1798645650-G0SDkAeNOJcvgWKafyoT",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645650,
+      "cost": 0,
+      "inputId": "f5cf48ca60b4721dfb8da2b6920f4f2267f8c2ea462c4978568e75938016c0b1"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        4,
+        6
+      ],
+      "reason": "以SEO/GEO两节解释概念，并给出网页标题、案例档案等可执行建议，按企业获客需求组织，属实用说明。",
+      "requestId": "gen-1798645776-4VulZuYFG88pbnmrdhLt",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645776,
+      "cost": 0,
+      "inputId": "f5cf48ca60b4721dfb8da2b6920f4f2267f8c2ea462c4978568e75938016c0b1"
+    },
+    {
+      "profile": "模板讲解",
+      "levels": [
+        2,
+        3,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "reason": "用采购员场景设题，分SEO/GEO两节解释概念，再配正反例和自问自答，反复替读者拆解“怎样找到/进入名单”。",
+      "requestId": "gen-1798645896-x0CQ3AYP9p6VnayyY84j",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645896,
+      "cost": 0,
+      "inputId": "f5cf48ca60b4721dfb8da2b6920f4f2267f8c2ea462c4978568e75938016c0b1"
+    }
+  ],
+  "5b9e5fe7267c95d46b60fe9d95b12f6dedf4109b462b2f948fa5e5218e9f6472": [
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        12
+      ],
+      "reason": "以方法原理、训练设计和模型分工逐节报告，含具体实验设置与机制说明；例子用于解释残差，不是教学包装。",
+      "requestId": "gen-1798645653-dSXtARMDB4WEiClN1owY",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645653,
+      "cost": 0,
+      "inputId": "5b9e5fe7267c95d46b60fe9d95b12f6dedf4109b462b2f948fa5e5218e9f6472"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9,
+        12,
+        16
+      ],
+      "reason": "以研究问题、机制和实验设计为主线，报告模型组件、训练方式与推断细节，无教学性包装或反复归纳。",
+      "requestId": "gen-1798645736-33kO4SzvdvLyUxkZHPuO",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645736,
+      "cost": 0,
+      "inputId": "5b9e5fe7267c95d46b60fe9d95b12f6dedf4109b462b2f948fa5e5218e9f6472"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9,
+        12,
+        16
+      ],
+      "reason": "全文紧扣虚假评论检测问题，报告BISA的设计、训练方式与模型信息，有具体机制和实验检验，无教学性包装或反复升华。",
+      "requestId": "gen-1798645825-FIAH4pt26Ce5VNLMKNmQ",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645825,
+      "cost": 0,
+      "inputId": "5b9e5fe7267c95d46b60fe9d95b12f6dedf4109b462b2f948fa5e5218e9f6472"
+    }
+  ],
+  "242c50742560b6ec56e346f80321586f14638fed4f5468d92a3a8f0e219ffda5": [
+    {
+      "profile": "随感升华",
+      "levels": [
+        1,
+        2,
+        1,
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        6,
+        13,
+        14,
+        15
+      ],
+      "reason": "以“让我停下来想的”引出细节，反复把实验故事收束为“有用”“价值”等普遍金句，并逐段给出方法建议，是随感升华的典型语势。",
+      "requestId": "gen-1798645717-SpVri8gHUKLCmbN1gcIk",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645717,
+      "cost": 0,
+      "inputId": "242c50742560b6ec56e346f80321586f14638fed4f5468d92a3a8f0e219ffda5"
+    },
+    {
+      "profile": "随感升华",
+      "levels": [
+        1,
+        2,
+        1,
+        3,
+        2,
+        2,
+        0,
+        0
+      ],
+      "evidence": [
+        6,
+        13,
+        15,
+        22
+      ],
+      "reason": "以实验细节为引子，逐段转向“有用”“白费力气”等普遍启发，段尾反复归纳金句与行动建议，呈随感升华式行文。",
+      "requestId": "gen-1798645813-2g0iMiRVtbRKOW0uZHRd",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645813,
+      "cost": 0,
+      "inputId": "242c50742560b6ec56e346f80321586f14638fed4f5468d92a3a8f0e219ffda5"
+    },
+    {
+      "profile": "随感升华",
+      "levels": [
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        6,
+        13,
+        33,
+        41
+      ],
+      "reason": "以实验故事作引子，反复用“让我停下来想”“这让我重新理解”“我更愿意尝试”把材料收束成普遍启发和行动建议，段尾高度可预测。",
+      "requestId": "gen-1798645921-AedKATaXwb67SxhSVGqp",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645921,
+      "cost": 0,
+      "inputId": "242c50742560b6ec56e346f80321586f14638fed4f5468d92a3a8f0e219ffda5"
+    }
+  ],
+  "622568ab71c7e3a281acd8b2ecfca790477751938a226730c3189e6c8cc1eb2f": [
+    {
+      "profile": "编排提纲",
+      "levels": [
+        3,
+        2,
+        3,
+        3,
+        1,
+        2,
+        4,
+        2
+      ],
+      "evidence": [
+        19,
+        43,
+        117
+      ],
+      "reason": "全文以设计指南口吻拆问题、列栏目、给验收问句，如“拆成三个问题”“先列出……再问一句”“检验一个设定有没有玩法”，明显是写给设计者的提纲式组织。",
+      "requestId": "gen-1798645721-EtAtJSyZMmVlOHgya7R1",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645721,
+      "cost": 0,
+      "inputId": "622568ab71c7e3a281acd8b2ecfca790477751938a226730c3189e6c8cc1eb2f"
+    },
+    {
+      "profile": "编排提纲",
+      "levels": [
+        4,
+        3,
+        3,
+        3,
+        1,
+        2,
+        4,
+        2
+      ],
+      "evidence": [
+        17,
+        43,
+        45,
+        98
+      ],
+      "reason": "全文以栏目表格和设计步骤反复组织材料，如“设计问题”逐项填满固定栏目，并直接指导写作者如何倒推条件、检验设定，呈现代写提纲口吻。",
+      "requestId": "gen-1798645843-elcIcRCa2DWlAlJe5KOo",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645843,
+      "cost": 0,
+      "inputId": "622568ab71c7e3a281acd8b2ecfca790477751938a226730c3189e6c8cc1eb2f"
+    },
+    {
+      "profile": "编排提纲",
+      "levels": [
+        3,
+        3,
+        3,
+        2,
+        1,
+        1,
+        4,
+        2
+      ],
+      "evidence": [
+        43,
+        45,
+        117
+      ],
+      "reason": "通篇以“先列出……再问……接着倒推”“检验一个设定有没有玩法”等写作与验收指令组织，并用栏目表逐项填满，明显是给设计者的编排提纲。",
+      "requestId": "gen-1798645948-FPdMkwpYrFRiGoBwcQJh",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645948,
+      "cost": 0,
+      "inputId": "622568ab71c7e3a281acd8b2ecfca790477751938a226730c3189e6c8cc1eb2f"
+    }
+  ],
+  "d191dcd6255e3b24009e3d5e312afbf982550410ca7a659dc73e54e247352da1": [
+    {
+      "profile": "随感升华",
+      "levels": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        3
+      ],
+      "reason": "以“我比较看好/我觉得”起笔，借AI游戏创作逐段推演参与感、创作者能力与社区分享，每段以收益或启示收束，属个人意见式随感升华。",
+      "requestId": "gen-1798645665-w2aszBtGuCaASLScxue1",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645665,
+      "cost": 0,
+      "inputId": "d191dcd6255e3b24009e3d5e312afbf982550410ca7a659dc73e54e247352da1"
+    },
+    {
+      "profile": "随感升华",
+      "levels": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        3
+      ],
+      "reason": "以“我比较看好”开头，用假想游戏场景逐段谈参与感、创作者能力变化和社区分享，段尾反复归纳收益与启示，属于个人意见加假设推演的随感升华。",
+      "requestId": "gen-1798645860-3S4jTKLjwD7S807GCbqh",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645860,
+      "cost": 0,
+      "inputId": "d191dcd6255e3b24009e3d5e312afbf982550410ca7a659dc73e54e247352da1"
+    },
+    {
+      "profile": "随感升华",
+      "levels": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        3
+      ],
+      "reason": "以个人看好和“我认为”起笔，借游戏设想逐段推出参与感、创作者能力变化和社区收益，段尾反复收束为普遍启发。",
+      "requestId": "gen-1798645952-whhwcIa9plbv5DguIK52",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645952,
+      "cost": 0,
+      "inputId": "d191dcd6255e3b24009e3d5e312afbf982550410ca7a659dc73e54e247352da1"
+    }
+  ],
+  "45644e3af8c6cb92af8daf2e17988f9a79c1c0a8d0f95401d1cb2d10f027c68a": [
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9
+      ],
+      "reason": "以编号步骤和表格直接给出对照、删除定位、评估器裁决的执行流程，操作性强，属实验步骤说明。",
+      "requestId": "gen-1798645806-6KqwzSSFCQ26q2YMMdor",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645806,
+      "cost": 0,
+      "inputId": "45644e3af8c6cb92af8daf2e17988f9a79c1c0a8d0f95401d1cb2d10f027c68a"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        4,
+        9,
+        11
+      ],
+      "reason": "以具体对照数据、删除实验和评估器裁决流程报告研究设计，步骤与边界说明均服务于方法本身，无额外教学包装或升华。",
+      "requestId": "gen-1798645983-6gz2DwGbxvi9mbZc19oB",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645983,
+      "cost": 0,
+      "inputId": "45644e3af8c6cb92af8daf2e17988f9a79c1c0a8d0f95401d1cb2d10f027c68a"
+    },
+    {
+      "profile": "实用说明",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        4,
+        9
+      ],
+      "reason": "以“目的—步骤—表格—裁决”直接陈述实验流程，含400次对照等具体数据，无教学包装或泛化升华。",
+      "requestId": "gen-1798646004-hg2hZFIPrJZbXB70Q3Ft",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798646004,
+      "cost": 0,
+      "inputId": "45644e3af8c6cb92af8daf2e17988f9a79c1c0a8d0f95401d1cb2d10f027c68a"
+    }
+  ],
+  "1c9acf1780e45c67bf9c968a21703a02062cb888a85612ce51e9307ef55f4bab": [
+    {
+      "profile": "模板讲解",
+      "levels": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        4,
+        5,
+        8
+      ],
+      "reason": "以“首先理解—通常可理解为—关键区别—例如—原因并不复杂”逐层拆解，并替读者标出重点、列举原因、归纳本质，呈通用教学答复的加工方式。",
+      "requestId": "gen-1798645744-jeqUyVkUyGvwTUSPpzP8",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645744,
+      "cost": 0,
+      "inputId": "1c9acf1780e45c67bf9c968a21703a02062cb888a85612ce51e9307ef55f4bab"
+    },
+    {
+      "profile": "模板讲解",
+      "levels": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "reason": "用“首先理解”“关键区别”“例如”“原因并不复杂”“所以”“你要做的”等教学路标，把薪资机制拆成公式、假设例子和行动建议，替读者解释。",
+      "requestId": "gen-1798645851-VydSZFBSFb4AJ2W2RuIe",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645851,
+      "cost": 0,
+      "inputId": "1c9acf1780e45c67bf9c968a21703a02062cb888a85612ce51e9307ef55f4bab"
+    },
+    {
+      "profile": "模板讲解",
+      "levels": [
+        1,
+        3,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "reason": "以“首先理解”开篇，用公式、假设例子和原因清单逐步替读者解释薪资决策，结尾给出行动建议，呈通用教学答复。",
+      "requestId": "gen-1798645934-NsM4GKNUHTef8vQIY7PB",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645934,
+      "cost": 0,
+      "inputId": "1c9acf1780e45c67bf9c968a21703a02062cb888a85612ce51e9307ef55f4bab"
+    }
+  ],
+  "312d57651c64e71a46884460b69474341091b281b00d5138f8b1b7bb14f9603f": [
+    {
+      "profile": "自然叙述",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        6
+      ],
+      "reason": "以具体日期、统计数据和事件后果推进，分节标题下直接报道冲突与能源动态，无教学包装或倡议口吻。",
+      "requestId": "gen-1798645740-u7H7HDAnykG7DgdcIvTo",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645740,
+      "cost": 0,
+      "inputId": "312d57651c64e71a46884460b69474341091b281b00d5138f8b1b7bb14f9603f"
+    },
+    {
+      "profile": "自然叙述",
+      "levels": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "evidence": [
+        1,
+        4,
+        9
+      ],
+      "reason": "以具体时间、统计数据和事件后果连续报道，段末常以“可能”“风险”“关键”收束，整体是新闻式叙述而非教学或论辩。",
+      "requestId": "gen-1798645840-2RVKeLCbTvwIAnojeAx2",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645840,
+      "cost": 0,
+      "inputId": "312d57651c64e71a46884460b69474341091b281b00d5138f8b1b7bb14f9603f"
+    },
+    {
+      "profile": "整齐归纳",
+      "levels": [
+        2,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        4,
+        6,
+        7
+      ],
+      "reason": "多段均按“数据/事实—解释—风险或原因”推进，段尾反复收束到可预测的判断，如经济风险、供暖危机、出口下降原因和柴油偏紧。",
+      "requestId": "gen-1798645929-3qpEheGwuN7iVSg26lNE",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645929,
+      "cost": 0,
+      "inputId": "312d57651c64e71a46884460b69474341091b281b00d5138f8b1b7bb14f9603f"
+    }
+  ],
+  "dca5dd8ecd26809faadd26708087a311df03c102b40c43e04a9e261fadbd9ce4": [
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9,
+        15
+      ],
+      "reason": "全文以研究流程和验收设计为主体，直接报告分歧重构、证据干预与质检指标，无教学包装或写作提纲口吻。",
+      "requestId": "gen-1798645680-ktrU1ewaHv4yYvrixfGc",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645680,
+      "cost": 0,
+      "inputId": "dca5dd8ecd26809faadd26708087a311df03c102b40c43e04a9e261fadbd9ce4"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9
+      ],
+      "reason": "以研究流程和干预设计为主体，报告证据删除测试、独立复判与验收指标，信息压缩且无教学铺垫或写作指导。",
+      "requestId": "gen-1798645772-4bcunFRzHoJxQxyA4grz",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645772,
+      "cost": 0,
+      "inputId": "dca5dd8ecd26809faadd26708087a311df03c102b40c43e04a9e261fadbd9ce4"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        9
+      ],
+      "reason": "全文紧扣标签分歧重构与证据干预测试，报告具体流程、对照设计和验收指标，无教学铺垫或泛化升华。",
+      "requestId": "gen-1798645956-TJYe0IhRXXpmdBdtbE8s",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645956,
+      "cost": 0,
+      "inputId": "dca5dd8ecd26809faadd26708087a311df03c102b40c43e04a9e261fadbd9ce4"
+    }
+  ],
+  "7d828b20e09ce75bb183e45fb7c312a1b6ffde1a75b373c6db543c83e0c46de0": [
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        5,
+        9
+      ],
+      "reason": "以摘要和分节报告文献比较、样本数据与检测结果，围绕虚假论文检测这一实质问题展开，无教学包装或写作提纲痕迹。",
+      "requestId": "gen-1798645828-j6eQdcXF4cLrp4oxOKYW",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645828,
+      "cost": 0,
+      "inputId": "7d828b20e09ce75bb183e45fb7c312a1b6ffde1a75b373c6db543c83e0c46de0"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        9,
+        11,
+        14,
+        16
+      ],
+      "reason": "全文以文献比较和实证发现为主体，按检测对象、标签来源与复核材料推进，段尾多将两项研究分别收束为方法启示，但无教学问答或写作提纲痕迹。",
+      "requestId": "gen-1798645914-SNW18JpBiGxtLdhb5w0U",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645914,
+      "cost": 0,
+      "inputId": "7d828b20e09ce75bb183e45fb7c312a1b6ffde1a75b373c6db543c83e0c46de0"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        9,
+        14
+      ],
+      "reason": "以文献比较和具体研究数据推进，逐节报告检测对象、撤稿记录、语言筛查与图像核查的发现；段末常把两项材料收束为方法启示。",
+      "requestId": "gen-1798645996-ihuVh6PEWRKON0okPpmY",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645996,
+      "cost": 0,
+      "inputId": "7d828b20e09ce75bb183e45fb7c312a1b6ffde1a75b373c6db543c83e0c46de0"
+    }
+  ],
+  "e71d4c1b13f079b6ced3560d3d2c241551a5d65ecca06734d824df606b155beb": [
+    {
+      "profile": "防御限定",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "连续四段以“不能说明”“并不意味着”“不能代表”“不能据此推断”层层排除误读，反复强调结论边界。",
+      "requestId": "gen-1798644934-MjGj03swoZmdbhKXHFT3",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644934,
+      "cost": 0,
+      "inputId": "e71d4c1b13f079b6ced3560d3d2c241551a5d65ecca06734d824df606b155beb"
+    },
+    {
+      "profile": "防御限定",
+      "levels": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        4,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "连续用“不能说明”“不能证明”“并不意味着”“不能代表”“不能据此推断”层层排除误读，限定性声明占主导。",
+      "requestId": "gen-1798644996-qTrRfQjvTrU2rnbKaX6X",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644996,
+      "cost": 0,
+      "inputId": "e71d4c1b13f079b6ced3560d3d2c241551a5d65ecca06734d824df606b155beb"
+    },
+    {
+      "profile": "防御限定",
+      "levels": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        0,
+        0
+      ],
+      "evidence": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "连续用“不能说明”“并不意味着”“不能代表”“更不能”层层排除误读，几乎每句都在替结论设边界。",
+      "requestId": "gen-1798645024-9Y4CAfw2UB3MuVmjKFfS",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645024,
+      "cost": 0,
+      "inputId": "e71d4c1b13f079b6ced3560d3d2c241551a5d65ecca06734d824df606b155beb"
+    }
+  ],
+  "6d1edd66459e578aebce0e1e2d66a153a204cc0a6aecf3a6af6a5b8bd982eda0": [
+    {
+      "profile": "整齐归纳",
+      "levels": [
+        3,
+        0,
+        1,
+        3,
+        2,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "全文以“首先、其次、第三……最后”逐条罗列师长素质，每段先提要求再展开，段尾均以“因此/只有/一个……就……”收束到意义或效果，形成高度可预测的整齐归纳。",
+      "requestId": "gen-1798645687-r0Rrch2URRXsn2G8SCkT",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645687,
+      "cost": 0,
+      "inputId": "6d1edd66459e578aebce0e1e2d66a153a204cc0a6aecf3a6af6a5b8bd982eda0"
+    },
+    {
+      "profile": "空泛排比",
+      "levels": [
+        4,
+        2,
+        3,
+        4,
+        4,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "全文以“首先、其次、第三……”七段同构展开，每段先提要求，再作意义解释和效果收束，大量“既要……又要……”式对举与通用价值升华，换掉对象仍成立。",
+      "requestId": "gen-1798645810-WYdviiaJ5opiqGP4M2XU",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645810,
+      "cost": 0,
+      "inputId": "6d1edd66459e578aebce0e1e2d66a153a204cc0a6aecf3a6af6a5b8bd982eda0"
+    },
+    {
+      "profile": "空泛排比",
+      "levels": [
+        3,
+        2,
+        2,
+        3,
+        4,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "七条并列，每条以“必须/要”提出要求，再讲重要性、列做法，段尾升华到部队建设或官兵信任；排比密集，换对象仍成立。",
+      "requestId": "gen-1798645918-sGknDUzCaEgLgdQcXyiR",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645918,
+      "cost": 0,
+      "inputId": "6d1edd66459e578aebce0e1e2d66a153a204cc0a6aecf3a6af6a5b8bd982eda0"
+    }
+  ],
+  "010f93bcb3668da11ca5e0a1a971226ba6eac6bcdda290fca1c1c8fba8e227fb": [
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以实验协议条目直接报告分组单位、测试折与迁移方向，信息压缩、无教学包装，属研究设计说明。",
+      "requestId": "gen-1798644934-XsnnsMQrMkhvISFJqjNj",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644934,
+      "cost": 0,
+      "inputId": "010f93bcb3668da11ca5e0a1a971226ba6eac6bcdda290fca1c1c8fba8e227fb"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": [
+        1,
+        2,
+        5
+      ],
+      "reason": "以实验协议条目直接报告分组单位、折数、迁移方向和防泄漏口径，信息压缩，无教学包装或反复收束。",
+      "requestId": "gen-1798644960-9zB6V7VwAjwL2WrjxjTn",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798644960,
+      "cost": 0,
+      "inputId": "010f93bcb3668da11ca5e0a1a971226ba6eac6bcdda290fca1c1c8fba8e227fb"
+    },
+    {
+      "profile": "直接研究",
+      "levels": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "evidence": [
+        1,
+        2
+      ],
+      "reason": "以实验协议条目直接报告分组单位、留出方式和测试折数，信息压缩、无教学包装，属研究方法说明。",
+      "requestId": "gen-1798645003-UyTcAAt1cAr9pQPthJoB",
+      "returnedModel": "particle-ai/particle-1:free",
+      "provider": "Particle AI",
+      "created": 1798645003,
+      "cost": 0,
+      "inputId": "010f93bcb3668da11ca5e0a1a971226ba6eac6bcdda290fca1c1c8fba8e227fb"
+    }
+  ]
+}
